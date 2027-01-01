@@ -885,10 +885,10 @@ const getJSON = async path => { const r = await fetch(path, { cache: 'no-cache' 
 async function hubFields() {
   const g = $('dlg');
   let list;
-  try { list = (await getJSON('/packs/index.json')).filter(i => !i.pending); } catch { toast('The game list did not load. Check your connection.'); return; }
+  try { list = (await getJSON('packs/index.json')).filter(i => !i.pending); } catch { toast('The game list did not load. Check your connection.'); return; }
   g.replaceChildren(el('h2', { text: 'Load field from Kickoff Hub' }), P('Your robot stays. The field shapes and limits are swapped. Check the sizes against the manual.'),
     el('div', { className: 'list' }, ...list.map(i => B(`${i.year} ${i.game}`, async () => {
-      try { const pack = await getJSON(`/packs/${encodeURIComponent(i.key || i.year)}.json`), f = KM.fromPack(pack); f.name += ' (from Hub)'; packField = f; store.set('pack', f); g.close(); useField(f); if (!f.shapes.length) toast(`${f.name} has no field shapes yet. The limits were loaded.`, 5000); }
+      try { const pack = await getJSON(`packs/${encodeURIComponent(i.key || i.year)}.json`), f = KM.fromPack(pack); f.name += ' (from Hub)'; packField = f; store.set('pack', f); g.close(); useField(f); if (!f.shapes.length) toast(`${f.name} has no field shapes yet. The limits were loaded.`, 5000); }
       catch { toast('That game did not load.'); }
     }, '', { id: 'hub-' + i.year }))), Bs(B('Close', () => g.close(), 'go')));
   if (!g.open) g.showModal();

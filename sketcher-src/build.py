@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
-"""Build site/sketcher/ from the sources in this folder. Run: python3 -I sketcher-src/build.py"""
+"""Build site/sketcher.html, sketcher.js and sketcher.css from the sources in this folder.
+
+Run: python3 -I sketcher-src/build.py
+Every link is relative and every page sits at the top of site/, so the site works at a domain root
+(Vercel) and under a folder (GitHub Pages serves it at /kickoff/).
+"""
 import os
 
 d = os.path.dirname(os.path.abspath(__file__))
-out = os.path.join(os.path.dirname(d), "site", "sketcher")
+out = os.path.join(os.path.dirname(d), "site")
 
 
 def read(name):
@@ -18,7 +23,7 @@ def strip(source):
 
 # Scripts and styles are separate files so the security policy needs no inline code.
 files = {
-    "index.html": read("shell.html") + '<script src="/sketcher/sketcher.js"></script>\n</body></html>\n',
+    "sketcher.html": read("shell.html") + '<script src="sketcher.js"></script>\n</body></html>\n',
     "sketcher.js": "".join(strip(read(n + ".js")) + "\n" for n in ("model", "fields", "app")),
     "sketcher.css": read("style.css"),
 }

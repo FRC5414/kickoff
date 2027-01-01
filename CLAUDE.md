@@ -17,9 +17,15 @@ the layout.
 - No third-party requests, cookies or analytics. The security policy in `vercel.json` is
   `default-src 'self'`, so no inline `<script>`, `<style>` or `style="..."` attributes.
   Set styles from script through `element.style` instead.
-- `site/packs/`, `site/sketcher/` and `site/worksheet.json` are generated. Edit `packs/`,
+- `site/packs/`, `site/sketcher.*` and `site/worksheet.json` are generated. Edit `packs/`,
   `sketcher-src/` or `kit/`, then run `kit/sync_packs.py` or `sketcher-src/build.py`.
 - The Hub loads its game list from `site/packs/index.json`. Adding a game must not need a code change.
+- **Every link is relative and every page sits at the top of `site/`.** The site runs at a domain root
+  and under `/kickoff/` on GitHub Pages, so a link that starts with `/` breaks one of them.
+  `scripts/check.sh` fails on one.
+- **Hosting:** GitHub Pages, deployed by `.github/workflows/pages.yml` on every push to `main` (it runs
+  `scripts/check.sh` first and publishes `site/`). Pages cannot send the security headers in
+  `vercel.json`; that file is kept for a later move to Vercel.
 
 ## Kickoff day run sheet
 

@@ -4,7 +4,7 @@ A small static site for FRC kickoff weekend, for kickoff.pearadox5414.org. It is
 
 - **Kickoff Hub** (`/`): game summary, rules worksheet, manual search, score calculator, robot planner,
   past games and a rules quiz.
-- **Krayon Sketcher** (`/sketcher/`): click and drag side view sketches of robot ideas, drawn to scale.
+- **Krayon Sketcher** (`sketcher.html`): click and drag side view sketches of robot ideas, drawn to scale.
 
 Saved work stays in each visitor's browser. No accounts, no cookies, no analytics, no outside requests.
 
@@ -12,7 +12,7 @@ Saved work stays in each visitor's browser. No accounts, no cookies, no analytic
 
 | Path | What it is |
 |------|------------|
-| `site/` | Everything Vercel serves, and nothing else |
+| `site/` | Everything the host serves, and nothing else |
 | `packs/` | Raw game packs and rule text, one pair per year |
 | `kit/` | Prompt, schema, validator, rule extractor, worksheet questions, `sync_packs.py` |
 | `sketcher-src/` | Sketcher sources, `build.py`, math tests |
@@ -20,7 +20,7 @@ Saved work stays in each visitor's browser. No accounts, no cookies, no analytic
 | `research/` | Notes gathered before the season |
 | `scripts/check.sh` | Run before every push |
 
-Do not edit `site/packs/`, `site/sketcher/` or `site/worksheet.json` by hand. Scripts write them.
+Do not edit `site/packs/`, `site/sketcher.html`, `site/sketcher.js`, `site/sketcher.css` or `site/worksheet.json` by hand. Scripts write them.
 
 ## Preview
 
@@ -28,7 +28,7 @@ Do not edit `site/packs/`, `site/sketcher/` or `site/worksheet.json` by hand. Sc
 python3 -m http.server --directory site
 ```
 
-Then open http://localhost:8000. This preview does not send the security headers that Vercel does.
+Then open http://localhost:8000. This preview does not send the security headers in `vercel.json`.
 
 ## Adding a game
 
@@ -42,7 +42,13 @@ After editing the sketcher sources, run `python3 -I sketcher-src/build.py`.
 
 ## Deploy
 
-1. In Vercel, add a new project from this repository. Framework preset: Other. No build command.
-   `vercel.json` already sets the output folder to `site`.
-2. Add the domain `kickoff.pearadox5414.org` to the project and create the DNS record Vercel shows.
-3. Pushes to `main` deploy to the live site.
+The site is hosted on GitHub Pages at https://frc5414.github.io/kickoff/.
+
+- `.github/workflows/pages.yml` runs `scripts/check.sh` and publishes `site/` on every push to `main`.
+- One-time setting: repository Settings, Pages, Source: GitHub Actions.
+- GitHub Pages cannot send custom security headers. The pages load nothing from other hosts and use
+  no inline code, so they run the same without them.
+
+To move to Vercel later: add a project from this repository (framework preset: Other, no build
+command; `vercel.json` sets the output folder to `site` and the security headers), then add the
+domain `kickoff.pearadox5414.org`. Every link in `site/` is relative, so no page changes are needed.

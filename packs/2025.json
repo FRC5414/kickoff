@@ -1,0 +1,2788 @@
+{
+ "schema": 1,
+ "year": 2025,
+ "game": "REEFSCAPE",
+ "manualVersion": "2025 Game Manual; no single version number on the cover. Section footers read V0 to V13 (PDF dated April 8, 2025), so it includes Team Update changes made after kickoff.",
+ "sourceUrl": "https://firstfrc.blob.core.windows.net/frc2025/Manual/2025GameManual.pdf",
+ "generatedAt": "2026-12-29",
+ "lite": false,
+ "summary": "Two alliances of 3 robots score CORAL (short PVC pipes) on the 4 levels of their own REEF and score ALGAE (large balls) in their PROCESSOR or NET. The match starts with 15 seconds of self-driving (AUTO), then 2 minutes 15 seconds of driver control (TELEOP). Near the end, robots PARK under the BARGE or hang from a CAGE for extra points. The alliance with more points wins, and extra Ranking Points come from an AUTO goal, a CORAL goal and a BARGE goal.",
+ "match": {
+  "totalSeconds": 150,
+  "periods": [
+   {
+    "name": "AUTO",
+    "seconds": 15,
+    "notes": "No driver control. A 3 second pause follows for scoring; pieces can still count during it.",
+    "rules": [
+     "6.4",
+     "6.5",
+     "G402"
+    ]
+   },
+   {
+    "name": "TELEOP",
+    "seconds": 135,
+    "notes": "Drivers in control. Lights flash and a sonar ping sounds with 20 seconds left. Points keep being assessed for up to 3 seconds after 0:00.",
+    "rules": [
+     "6.4",
+     "6.5",
+     "5.4",
+     "Table 5-1"
+    ]
+   }
+  ]
+ },
+ "gamePieces": [
+  {
+   "name": "CORAL",
+   "shape": "hollow tube (PVC pipe)",
+   "dimensions": "11 7/8 in long, 4 in inside diameter, 4 1/2 in outside diameter, Schedule 40 foam core PVC",
+   "weightLb": "1.1 to 1.8",
+   "totalAvailable": 126,
+   "preload": "1 per robot, fully supported by the robot",
+   "startLocations": [
+    {
+     "where": "one on each CORAL MARK (3 per alliance)",
+     "count": 6
+    },
+    {
+     "where": "preloaded in robots (not preloaded ones go to the ALLIANCE AREA)",
+     "count": 6
+    },
+    {
+     "where": "behind the CORAL STATIONS, split evenly (57 to 60 per alliance)",
+     "count": 114
+    }
+   ],
+   "possessionLimit": "1 CORAL per robot",
+   "notes": "Edges can be sharp. Color and weight vary. The count behind the stations rises to 120 total if nothing is preloaded.",
+   "rules": [
+    "5.7.1",
+    "6.3.4.1",
+    "G409",
+    "G303"
+   ]
+  },
+  {
+   "name": "ALGAE",
+   "shape": "ball (rubber playground ball)",
+   "dimensions": "16.25 in diameter, plus or minus 1/4 in",
+   "weightLb": null,
+   "totalAvailable": 18,
+   "preload": "none",
+   "startLocations": [
+    {
+     "where": "on pairs of BRANCHES of the two REEFS (6 per REEF)",
+     "count": 12
+    },
+    {
+     "where": "on top of the CORAL on the CORAL MARKS",
+     "count": 6
+    }
+   ],
+   "possessionLimit": "1 ALGAE per robot; human players may store at most 4 in the PROCESSOR AREA",
+   "notes": "Weight is not stated. May not be perfectly round.",
+   "rules": [
+    "5.7.2",
+    "6.3.4.2",
+    "G409",
+    "G435"
+   ]
+  }
+ ],
+ "scoring": [
+  {
+   "id": "leave",
+   "action": "LEAVE: BUMPERS no longer over the ROBOT STARTING LINE at the end of AUTO",
+   "period": "auto",
+   "points": 3,
+   "per": "robot",
+   "repeatable": false,
+   "cap": 3,
+   "usesGamePiece": null,
+   "notes": "One per robot.",
+   "rules": [
+    "Table 6-2",
+    "6.5.2"
+   ]
+  },
+  {
+   "id": "coral-l1-auto",
+   "action": "CORAL scored on the trough (L1) in AUTO",
+   "period": "auto",
+   "points": 3,
+   "per": "game piece",
+   "repeatable": true,
+   "cap": null,
+   "usesGamePiece": "CORAL",
+   "notes": "Trough. Must touch the trough, or rest on CORAL that does, and not touch your alliance's robot. No branch limit. If removed during TELEOP the AUTO points are lost until a CORAL is put back.",
+   "rules": [
+    "Table 6-2",
+    "6.5.1"
+   ]
+  },
+  {
+   "id": "coral-l1-teleop",
+   "action": "CORAL scored on the trough (L1) in TELEOP",
+   "period": "teleop",
+   "points": 2,
+   "per": "game piece",
+   "repeatable": true,
+   "cap": null,
+   "usesGamePiece": "CORAL",
+   "notes": "Trough. Must touch the trough, or rest on CORAL that does, and not touch your alliance's robot. No branch limit.",
+   "rules": [
+    "Table 6-2",
+    "6.5.1"
+   ]
+  },
+  {
+   "id": "coral-l2-auto",
+   "action": "CORAL scored on the L2 BRANCH in AUTO",
+   "period": "auto",
+   "points": 4,
+   "per": "game piece",
+   "repeatable": true,
+   "cap": 12,
+   "usesGamePiece": "CORAL",
+   "notes": "One CORAL per BRANCH. 12 branches per level per REEF, shared between AUTO and TELEOP. Must not touch your robot or an ALGAE. If removed during TELEOP the AUTO points are lost until a CORAL is put back.",
+   "rules": [
+    "Table 6-2",
+    "6.5.1"
+   ]
+  },
+  {
+   "id": "coral-l2-teleop",
+   "action": "CORAL scored on the L2 BRANCH in TELEOP",
+   "period": "teleop",
+   "points": 3,
+   "per": "game piece",
+   "repeatable": true,
+   "cap": 12,
+   "usesGamePiece": "CORAL",
+   "notes": "One CORAL per BRANCH. 12 branches per level per REEF, shared between AUTO and TELEOP. Must not touch your robot or an ALGAE.",
+   "rules": [
+    "Table 6-2",
+    "6.5.1"
+   ]
+  },
+  {
+   "id": "coral-l3-auto",
+   "action": "CORAL scored on the L3 BRANCH in AUTO",
+   "period": "auto",
+   "points": 6,
+   "per": "game piece",
+   "repeatable": true,
+   "cap": 12,
+   "usesGamePiece": "CORAL",
+   "notes": "One CORAL per BRANCH. ALGAE left on the REEF can block a CORAL from counting. If removed during TELEOP the AUTO points are lost until a CORAL is put back.",
+   "rules": [
+    "Table 6-2",
+    "6.5.1"
+   ]
+  },
+  {
+   "id": "coral-l3-teleop",
+   "action": "CORAL scored on the L3 BRANCH in TELEOP",
+   "period": "teleop",
+   "points": 4,
+   "per": "game piece",
+   "repeatable": true,
+   "cap": 12,
+   "usesGamePiece": "CORAL",
+   "notes": "One CORAL per BRANCH. ALGAE left on the REEF can block a CORAL from counting.",
+   "rules": [
+    "Table 6-2",
+    "6.5.1"
+   ]
+  },
+  {
+   "id": "coral-l4-auto",
+   "action": "CORAL scored on the L4 BRANCH in AUTO",
+   "period": "auto",
+   "points": 7,
+   "per": "game piece",
+   "repeatable": true,
+   "cap": 12,
+   "usesGamePiece": "CORAL",
+   "notes": "One CORAL per BRANCH. Vertical branches, top at 72 in. If removed during TELEOP the AUTO points are lost until a CORAL is put back.",
+   "rules": [
+    "Table 6-2",
+    "6.5.1"
+   ]
+  },
+  {
+   "id": "coral-l4-teleop",
+   "action": "CORAL scored on the L4 BRANCH in TELEOP",
+   "period": "teleop",
+   "points": 5,
+   "per": "game piece",
+   "repeatable": true,
+   "cap": 12,
+   "usesGamePiece": "CORAL",
+   "notes": "One CORAL per BRANCH. Vertical branches, top at 72 in.",
+   "rules": [
+    "Table 6-2",
+    "6.5.1"
+   ]
+  },
+  {
+   "id": "algae-processor",
+   "action": "ALGAE scored through your PROCESSOR",
+   "period": "any",
+   "points": 6,
+   "per": "game piece",
+   "repeatable": true,
+   "cap": null,
+   "usesGamePiece": "ALGAE",
+   "notes": "Same value in AUTO and TELEOP. The ball then goes to the opposing PROCESSOR AREA, where their human player can throw it into their NET for 4.",
+   "rules": [
+    "Table 6-2",
+    "6.5.1",
+    "5.5",
+    "6.1"
+   ]
+  },
+  {
+   "id": "algae-net",
+   "action": "ALGAE scored in your NET (by robot, or by your human player)",
+   "period": "any",
+   "points": 4,
+   "per": "game piece",
+   "repeatable": true,
+   "cap": null,
+   "usesGamePiece": "ALGAE",
+   "notes": "Human player may not enter ALGAE in AUTO. Ball must end above or touching the NET, inside its edge, not touching your robot.",
+   "rules": [
+    "Table 6-2",
+    "6.5.1",
+    "G404",
+    "6.1"
+   ]
+  },
+  {
+   "id": "park",
+   "action": "PARK: BUMPERS at least partly in your BARGE ZONE at the end",
+   "period": "endgame",
+   "points": 2,
+   "per": "robot",
+   "repeatable": false,
+   "cap": 3,
+   "usesGamePiece": null,
+   "notes": "Not earned by a robot that earns CAGE points.",
+   "rules": [
+    "Table 6-2",
+    "6.5.2"
+   ]
+  },
+  {
+   "id": "shallow-cage",
+   "action": "Off the ground on a shallow CAGE",
+   "period": "endgame",
+   "points": 6,
+   "per": "robot",
+   "repeatable": false,
+   "cap": 3,
+   "usesGamePiece": null,
+   "notes": "Touch only one of your CAGES, no ANCHOR, no carpet. Judged 3 seconds after 0:00 or when robots stop.",
+   "rules": [
+    "Table 6-2",
+    "6.5.2",
+    "6.5",
+    "G419"
+   ]
+  },
+  {
+   "id": "deep-cage",
+   "action": "Off the ground on a deep CAGE",
+   "period": "endgame",
+   "points": 12,
+   "per": "robot",
+   "repeatable": false,
+   "cap": 3,
+   "usesGamePiece": null,
+   "notes": "Same criteria as shallow. Each team picks the height of the CAGE by its own driver station.",
+   "rules": [
+    "Table 6-2",
+    "6.5.2",
+    "6.3.5",
+    "G419"
+   ]
+  }
+ ],
+ "rankingPoints": [
+  {
+   "name": "AUTO RP",
+   "value": 1,
+   "condition": "All robots that are not BYPASSED LEAVE and at least 1 CORAL is scored in AUTO",
+   "threshold": 1,
+   "thresholdUnit": "CORAL in AUTO",
+   "notes": "A CORAL removed during TELEOP still counts for this.",
+   "rules": [
+    "Table 6-2",
+    "6.5.1"
+   ]
+  },
+  {
+   "name": "CORAL RP",
+   "value": 1,
+   "condition": "At least 7 CORAL scored on each of the 4 levels; with Coopertition, on 3 of the levels",
+   "threshold": 7,
+   "thresholdUnit": "CORAL per level",
+   "notes": "That is 28 CORAL, or 21 with Coopertition. May be raised at District Championship and Championship events.",
+   "rules": [
+    "Table 6-2",
+    "6.5.3"
+   ]
+  },
+  {
+   "name": "BARGE RP",
+   "value": 1,
+   "condition": "At least 16 BARGE points (PARK and CAGE points)",
+   "threshold": 16,
+   "thresholdUnit": "BARGE points",
+   "notes": "For example deep plus 2 parks (16), deep plus shallow (18), or 3 shallow (18). Threshold may be raised at District Championship and Championship events.",
+   "rules": [
+    "Table 6-2"
+   ]
+  },
+  {
+   "name": "Win",
+   "value": 3,
+   "condition": "Finish with more match points than the opponent",
+   "threshold": null,
+   "thresholdUnit": "match points",
+   "notes": "",
+   "rules": [
+    "Table 6-2"
+   ]
+  },
+  {
+   "name": "Tie",
+   "value": 1,
+   "condition": "Finish with the same match points as the opponent",
+   "threshold": null,
+   "thresholdUnit": "match points",
+   "notes": "",
+   "rules": [
+    "Table 6-2"
+   ]
+  }
+ ],
+ "tiebreakers": [
+  "Ranking Score (total Ranking Points divided by matches scheduled, not counting surrogate matches)",
+  "Average Coopertition Bonus points",
+  "Average alliance match points, not counting MINOR and MAJOR FOULS",
+  "Average alliance LEAVE plus AUTO CORAL points",
+  "Average alliance BARGE points",
+  "Random sort by FMS"
+ ],
+ "playoffNotes": "No Ranking Points or Coopertition Point in playoffs (double elimination, 8 alliances of 3). Tied playoff matches are broken by, in order: MAJOR FOUL points from the opponent's violations, LEAVE plus AUTO CORAL points, BARGE points, then a replay; a tied finals match stays a tie, with overtime matches if needed. Cards apply to the whole alliance. See 10.6, Table 10-3, 6.6.3.",
+ "penalties": {
+  "types": [
+   {
+    "name": "MINOR FOUL",
+    "points": 2,
+    "notes": "Added to the opponent's score."
+   },
+   {
+    "name": "MAJOR FOUL",
+    "points": 6,
+    "notes": "Added to the opponent's score."
+   },
+   {
+    "name": "VERBAL WARNING",
+    "points": 0,
+    "notes": "A warning; repeats often become cards."
+   },
+   {
+    "name": "YELLOW CARD",
+    "points": 0,
+    "notes": "A second one becomes a RED CARD."
+   },
+   {
+    "name": "RED CARD",
+    "points": 0,
+    "notes": "Disqualified for the match."
+   },
+   {
+    "name": "DISABLED",
+    "points": 0,
+    "notes": "Robot is shut off for the rest of the match."
+   }
+  ],
+  "common": [
+   {
+    "rule": "G425",
+    "summary": "Pinning an opponent for more than 3 seconds",
+    "penalty": "MINOR FOUL, then a MAJOR FOUL every 3 seconds it continues"
+   },
+   {
+    "rule": "G427",
+    "summary": "Contacting an opponent who is partly or fully in their BARGE ZONE or REEF ZONE, no matter who started it",
+    "penalty": "MAJOR FOUL"
+   },
+   {
+    "rule": "G421",
+    "summary": "More than 1 robot playing on the opponent's side beyond the BARGE ZONES",
+    "penalty": "MINOR FOUL, then a MAJOR FOUL every 3 seconds"
+   },
+   {
+    "rule": "G409",
+    "summary": "Controlling more than 1 CORAL or more than 1 ALGAE",
+    "penalty": "MINOR FOUL per extra piece; YELLOW CARD if excessive"
+   },
+   {
+    "rule": "G415",
+    "summary": "Extending more than 18 in past the ROBOT PERIMETER",
+    "penalty": "MINOR FOUL, MAJOR if it helps strategically"
+   },
+   {
+    "rule": "G422",
+    "summary": "Reaching a part inside an opponent's perimeter",
+    "penalty": "MINOR FOUL"
+   },
+   {
+    "rule": "G407",
+    "summary": "Ejecting a game piece off the field (ALGAE through a PROCESSOR is fine)",
+    "penalty": "MINOR FOUL, MAJOR if repeated"
+   },
+   {
+    "rule": "G414",
+    "summary": "BUMPERS leaving the BUMPER ZONE",
+    "penalty": "MINOR FOUL"
+   }
+  ],
+  "zoneBased": [
+   {
+    "rule": "G403",
+    "summary": "AUTO: a robot completely past the BARGE ZONE touches an opponent",
+    "penalty": "MAJOR FOUL and VERBAL WARNING"
+   },
+   {
+    "rule": "G405",
+    "summary": "AUTO: touching an opponent's CAGE",
+    "penalty": "MAJOR FOUL"
+   },
+   {
+    "rule": "G412",
+    "summary": "Launching CORAL unless BUMPERS are partly in your own REEF ZONE",
+    "penalty": "MAJOR FOUL"
+   },
+   {
+    "rule": "G418",
+    "summary": "TELEOP: touching an opponent's CAGE",
+    "penalty": "MAJOR FOUL and the opponent gets the BARGE RP (qualification)"
+   },
+   {
+    "rule": "G420",
+    "summary": "Touching either NET or ALGAE in the opponent's NET",
+    "penalty": "MAJOR FOUL, plus another per de-scored ALGAE"
+   },
+   {
+    "rule": "G421",
+    "summary": "Second robot on the opponent's side",
+    "penalty": "MINOR FOUL, then MAJOR every 3 seconds"
+   },
+   {
+    "rule": "G427",
+    "summary": "Contact with an opponent in their BARGE or REEF ZONE",
+    "penalty": "MAJOR FOUL"
+   },
+   {
+    "rule": "G428",
+    "summary": "Last 20 seconds: contact with an opponent who is touching their CAGE",
+    "penalty": "MAJOR FOUL and the opponent gets the BARGE RP"
+   },
+   {
+    "rule": "G410",
+    "summary": "De-scoring CORAL from the opponent's REEF",
+    "penalty": "MAJOR FOUL per CORAL and the opponent gets the CORAL RP"
+   }
+  ],
+  "humanPlayer": [
+   {
+    "rule": "G401",
+    "summary": "AUTO: touching anything past the HUMAN STARTING LINE",
+    "penalty": "MINOR FOUL"
+   },
+   {
+    "rule": "G402",
+    "summary": "AUTO: interacting with the robot or console (feeding CORAL is allowed)",
+    "penalty": "MINOR FOUL and YELLOW CARD"
+   },
+   {
+    "rule": "G404",
+    "summary": "AUTO: putting ALGAE onto the field",
+    "penalty": "MINOR FOUL"
+   },
+   {
+    "rule": "G429",
+    "summary": "Leaving your assigned area",
+    "penalty": "MINOR FOUL"
+   },
+   {
+    "rule": "G431",
+    "summary": "Reaching into the CHUTE",
+    "penalty": "MINOR FOUL"
+   },
+   {
+    "rule": "G432",
+    "summary": "Using a game piece to disrupt a field challenge, such as hitting a robot with ALGAE",
+    "penalty": "MAJOR FOUL"
+   },
+   {
+    "rule": "G433",
+    "summary": "Entering pieces any other way: CORAL only through the CORAL STATION, ALGAE only from your PROCESSOR AREA",
+    "penalty": "MAJOR FOUL"
+   },
+   {
+    "rule": "G434",
+    "summary": "COACH touching a game piece",
+    "penalty": "MINOR FOUL"
+   },
+   {
+    "rule": "G435",
+    "summary": "Storing more than 4 ALGAE in the PROCESSOR AREA",
+    "penalty": "MAJOR FOUL per extra ALGAE"
+   },
+   {
+    "rule": "G408",
+    "summary": "Damaging a game piece",
+    "penalty": "VERBAL WARNING, MAJOR FOUL if repeated in a later match"
+   }
+  ],
+  "yellowCard": [
+   "G101 to G104 and G201, G202, G207: a repeat after a warning",
+   "G302 improper equipment used in a match",
+   "G402 interacting with the robot in AUTO",
+   "G409 excessive game piece control",
+   "G411 putting ALGAE on the opponent's REEF",
+   "G417 field grabbing that is repeated or longer than about 3 seconds",
+   "G423 damaging or impairing an opponent",
+   "G424 tipping or entangling on purpose",
+   "G210 repeated forcing of an opponent penalty",
+   "G206 colluding to break rules for Ranking Points",
+   "G212 pushing a team not to play",
+   "G211 egregious behavior"
+  ],
+  "redCard": [
+   "A second YELLOW CARD",
+   "G209 deliberately detaching or leaving a robot part",
+   "G423 or G424 when the opponent can no longer drive (G424 also if continuous)",
+   "G430 someone other than your drivers or human players operating the robot for more than about 3 seconds",
+   "G303 or I102 playing with a robot that has not passed inspection",
+   "G203 to G205 repeated match throwing",
+   "G211 egregious behavior, such as pinning more than 15 seconds"
+  ],
+  "cardEffects": "A RED CARD disqualifies the team for that match (0 match points and 0 Ranking Points in qualification). After any card a team carries a YELLOW CARD into later matches, so the next YELLOW becomes a RED. Cards are cleared after Practice, Qualification and division Playoff matches. In playoffs a card applies to the whole alliance. VERBAL WARNINGS carry from qualification into later phases.",
+  "disqualification": [
+   "RED CARD (Table 6-3)",
+   "G208: an inspected team sends no drive team member to a qualification match",
+   "I102: not passed inspection before the match",
+   "10.5.3: DISQUALIFIED and no-show teams get 0 Ranking Points"
+  ],
+  "replay": "A replay happens for a tie in certain playoff matches, a stop for expected field damage or injury, or an ARENA FAULT that changes the outcome and that a team on the affected alliance wants replayed. Faults include broken field parts, field power loss, wrong FMS activation, field staff errors, or a radio drop that impairs other robots for more than 8 seconds (10.2). A robot that does not work, is missing or tips is not listed as a cause, so assume no replay. A tripped driver station outlet breaker is not a fault."
+ },
+ "robotRules": {
+  "weightLb": 115,
+  "perimeterIn": 120,
+  "startHeightIn": 42,
+  "maxHeightIn": null,
+  "extensionIn": 18,
+  "extensionNotes": "18 in horizontally beyond the ROBOT PERIMETER, any time and anywhere (R105, G415). Nothing limits it to one side at a time or to a zone. No height limit after the match starts was found in the manual.",
+  "bumpers": "Required around the whole perimeter (gaps under 1 1/4 in OK if corners are filled). Padding at least 2 1/4 in deep and 4 1/2 in tall, filling the zone from 2 1/2 to 5 3/4 in above the floor. No more than 4 in out from the perimeter; hard parts no more than 1 1/4 in. Red and blue covers with white team numbers at least 3 3/4 in tall. The manual does not mark what changed from last year.",
+  "motors": "No limit on total count of legal motors (R501), but no more than 4 propulsion motors (R502). Motors may not be modified except as listed (R503) and need a legal controller (R504, R505).",
+  "other": [
+   {
+    "rule": "R101",
+    "summary": "ROBOT PERIMETER is fixed, non-moving structure inside the BUMPER ZONE."
+   },
+   {
+    "rule": "R102",
+    "summary": "Nothing extends past the perimeter in the starting configuration except bumpers and tiny protrusions."
+   },
+   {
+    "rule": "R103",
+    "summary": "115 lb max, not counting bumpers, battery and event tags."
+   },
+   {
+    "rule": "R408",
+    "summary": "135 lb max including bumpers."
+   },
+   {
+    "rule": "R301",
+    "summary": "No single non-kit item or software may cost more than $600 USD fair market value."
+   },
+   {
+    "rule": "R302",
+    "summary": "MAJOR MECHANISMS must not be made before Kickoff."
+   },
+   {
+    "rule": "R303",
+    "summary": "Pre-Kickoff designs and code only if they were public before Kickoff."
+   },
+   {
+    "rule": "R601",
+    "summary": "One 12V sealed lead acid battery, 17 to 18.2 Ah."
+   },
+   {
+    "rule": "R612",
+    "summary": "120A main breaker must be quick to reach from outside."
+   },
+   {
+    "rule": "R701",
+    "summary": "Controlled by a roboRIO or roboRIO 2.0."
+   },
+   {
+    "rule": "R702",
+    "summary": "VH-109 radio (OM5P in China and Chinese Taipei)."
+   },
+   {
+    "rule": "R807",
+    "summary": "Pneumatic stored pressure no more than 120 psi; working pressure 60 psi (R808)."
+   },
+   {
+    "rule": "R904",
+    "summary": "Operator console no longer than 5 ft, no deeper than 14 in, no higher than 6 ft 6 in above the floor."
+   },
+   {
+    "rule": "I103",
+    "summary": "All mechanisms brought to inspection may weigh up to 150 lb together, but the match configuration must meet R103."
+   }
+  ],
+  "rules": [
+   "R101",
+   "R102",
+   "R103",
+   "R104",
+   "R105",
+   "R401",
+   "R402",
+   "R403",
+   "R404",
+   "R405",
+   "R406",
+   "R408",
+   "R501",
+   "R502"
+  ]
+ },
+ "field": {
+  "lengthIn": 690.875,
+  "widthIn": 317,
+  "zones": [
+   {
+    "name": "REEF ZONE",
+    "description": "6-sided area around each REEF, 7 ft 9 1/2 in face to face",
+    "restrictions": "Opponents may not contact you here; launching CORAL is only allowed from your own",
+    "rules": [
+     "5.2",
+     "G412",
+     "G427"
+    ]
+   },
+   {
+    "name": "BARGE ZONE",
+    "description": "3 ft 10 in by 12 ft 2 1/2 in area around your half of the BARGE, with your CAGES",
+    "restrictions": "Opponents may not contact you here; PARK here",
+    "rules": [
+     "5.2",
+     "G427",
+     "6.5.2"
+    ]
+   },
+   {
+    "name": "ROBOT STARTING LINE",
+    "description": "Black line across the field between each REEF and the BARGE, 7 ft 4 in from the REEF",
+    "restrictions": "Start with BUMPERS over it",
+    "rules": [
+     "5.2",
+     "G303"
+    ]
+   },
+   {
+    "name": "ALLIANCE AREA",
+    "description": "30 ft by 13 ft 8 3/8 in behind your wall",
+    "restrictions": "Drivers, coaches and some human players",
+    "rules": [
+     "5.2",
+     "G429"
+    ]
+   },
+   {
+    "name": "HUMAN STARTING LINE",
+    "description": "White line 2 ft from the ALLIANCE WALL",
+    "restrictions": "Stay behind it in AUTO",
+    "rules": [
+     "5.2",
+     "G401"
+    ]
+   },
+   {
+    "name": "CORAL STATION AREA",
+    "description": "Corner areas by each CORAL STATION",
+    "restrictions": "Where human players feed CORAL",
+    "rules": [
+     "5.2",
+     "5.6.2"
+    ]
+   },
+   {
+    "name": "PROCESSOR AREA",
+    "description": "3 ft 7 3/8 in by 7 ft 6 in, outside the field next to the opponent's PROCESSOR",
+    "restrictions": "One human player starts here; max 4 ALGAE stored",
+    "rules": [
+     "5.2",
+     "6.3.1",
+     "G435"
+    ]
+   },
+   {
+    "name": "CORAL MARKS",
+    "description": "6 black + marks, 3 per alliance, each with a CORAL topped by an ALGAE",
+    "restrictions": "None",
+    "rules": [
+     "5.2",
+     "6.3.4"
+    ]
+   }
+  ],
+  "elements": [
+   {
+    "name": "REEF",
+    "description": "Hexagon with a trough (L1) and 36 branches (12 each on L2, L3, L4). Each alliance has its own, 12 ft from its wall.",
+    "keyDimensions": [
+     {
+      "what": "REEF width",
+      "valueIn": 65.5,
+      "rules": [
+       "5.3"
+      ]
+     },
+     {
+      "what": "distance from ALLIANCE WALL",
+      "valueIn": 144,
+      "rules": [
+       "5.3"
+      ]
+     },
+     {
+      "what": "L1 trough front edge height",
+      "valueIn": 18,
+      "rules": [
+       "5.3"
+      ]
+     },
+     {
+      "what": "L2 branch highest point",
+      "valueIn": 31.875,
+      "rules": [
+       "5.3"
+      ]
+     },
+     {
+      "what": "L3 branch highest point",
+      "valueIn": 47.625,
+      "rules": [
+       "5.3"
+      ]
+     },
+     {
+      "what": "L4 branch highest point",
+      "valueIn": 72,
+      "rules": [
+       "5.3"
+      ]
+     },
+     {
+      "what": "L2 and L3 inset from REEF base",
+      "valueIn": 1.625,
+      "rules": [
+       "5.3"
+      ]
+     },
+     {
+      "what": "L4 inset from REEF base",
+      "valueIn": 1.125,
+      "rules": [
+       "5.3"
+      ]
+     },
+     {
+      "what": "pipe spacing on one face, center to center",
+      "valueIn": 13,
+      "rules": [
+       "5.3"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "BARGE",
+    "description": "Truss across mid field holding 6 CAGES and 2 NETS.",
+    "keyDimensions": [
+     {
+      "what": "width",
+      "valueIn": 350,
+      "rules": [
+       "5.4"
+      ]
+     },
+     {
+      "what": "depth",
+      "valueIn": 44,
+      "rules": [
+       "5.4"
+      ]
+     },
+     {
+      "what": "overall height",
+      "valueIn": 101,
+      "rules": [
+       "5.4"
+      ]
+     },
+     {
+      "what": "horizontal truss height above carpet",
+      "valueIn": 62,
+      "rules": [
+       "5.4"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "CAGE",
+    "description": "Hanging frame, 3 per alliance, at shallow or deep height.",
+    "keyDimensions": [
+     {
+      "what": "cage height",
+      "valueIn": 24,
+      "rules": [
+       "5.4.1"
+      ]
+     },
+     {
+      "what": "cage width",
+      "valueIn": 7.375,
+      "rules": [
+       "5.4.1"
+      ]
+     },
+     {
+      "what": "shallow cage bottom above carpet",
+      "valueIn": 30.125,
+      "rules": [
+       "5.4.1"
+      ]
+     },
+     {
+      "what": "deep cage bottom above carpet",
+      "valueIn": 3.125,
+      "rules": [
+       "5.4.1"
+      ]
+     },
+     {
+      "what": "first cage center from mid field",
+      "valueIn": 41.5,
+      "rules": [
+       "5.4"
+      ]
+     },
+     {
+      "what": "second cage center from mid field",
+      "valueIn": 84.375,
+      "rules": [
+       "5.4"
+      ]
+     },
+     {
+      "what": "third cage center from mid field",
+      "valueIn": 127.375,
+      "rules": [
+       "5.4"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "NET",
+    "description": "Mesh goal hung from the top of the BARGE, one per alliance.",
+    "keyDimensions": [
+     {
+      "what": "lowest point above carpet",
+      "valueIn": 76,
+      "rules": [
+       "5.4.2"
+      ]
+     },
+     {
+      "what": "width",
+      "valueIn": 48,
+      "rules": [
+       "5.4.2"
+      ]
+     },
+     {
+      "what": "length",
+      "valueIn": 144,
+      "rules": [
+       "5.4.2"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "PROCESSOR",
+    "description": "Opening in the guardrail; scored ALGAE rolls out to the opposing human player.",
+    "keyDimensions": [
+     {
+      "what": "opening width",
+      "valueIn": 28,
+      "rules": [
+       "5.5"
+      ]
+     },
+     {
+      "what": "opening height",
+      "valueIn": 20,
+      "rules": [
+       "5.5"
+      ]
+     },
+     {
+      "what": "bottom of opening above carpet",
+      "valueIn": 7,
+      "rules": [
+       "5.5"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "CORAL STATION",
+    "description": "One in each corner (2 per alliance) with a 55 degree CHUTE.",
+    "keyDimensions": [
+     {
+      "what": "opening width",
+      "valueIn": 76,
+      "rules": [
+       "5.6.2"
+      ]
+     },
+     {
+      "what": "opening height",
+      "valueIn": 7,
+      "rules": [
+       "5.6.2"
+      ]
+     },
+     {
+      "what": "bottom of opening above carpet",
+      "valueIn": 37.5,
+      "rules": [
+       "5.6.2"
+      ]
+     }
+    ]
+   }
+  ],
+  "aprilTags": "22 tags, 36h11 family, IDs 1 to 22, each 8 1/8 in square on a 10 1/2 in panel. CORAL STATIONS: IDs 1, 2, 12, 13 (panel bottom 53.25 in). PROCESSORS: IDs 3, 16 (45.875 in). REEF faces: IDs 6 to 11 and 17 to 22 (6.875 in). BARGE: IDs 4, 5, 14, 15 (69 in, tilted 30 degrees). Positions in Figure 5-22 (5.8).",
+  "discrepancies": [
+   "REEF is '12 ft. away from the ALLIANCE WALL' but the manual does not say to which part of the REEF. Figure 5-4 suggests the nearest face, not the center. Check the field drawings (5.3).",
+   "ROBOT STARTING LINE is '7 ft. 4 in. from the REEF', again without saying from which part (5.2).",
+   "AprilTag heights: the CORAL STATION value is clearly to the bottom of the panel, but the PROCESSOR, REEF and BARGE values do not say bottom or center (5.8).",
+   "Field size is given as 'approximately' 26 ft 5 in by 57 ft 6 7/8 in. All manual dimensions are nominal; official drawings and the Layout and Marking Diagram govern (5, 5.1).",
+   "Team drawings and official field drawings were not available to this analysis, so they were not compared."
+  ],
+  "profile": [
+   {
+    "kind": "line",
+    "label": "Alliance wall (x = 0)",
+    "x1": 0,
+    "y1": 0,
+    "x2": 0,
+    "y2": 78.75,
+    "rules": [
+     "5.6.1"
+    ]
+   },
+   {
+    "kind": "rect",
+    "label": "REEF base and trough (near face at 12 ft assumed)",
+    "x": 144,
+    "y": 0,
+    "w": 65.5,
+    "h": 18,
+    "rules": [
+     "5.3"
+    ]
+   },
+   {
+    "kind": "target",
+    "label": "L2 branch top",
+    "x": 145.6,
+    "y": 29.9,
+    "w": 2,
+    "h": 2,
+    "rules": [
+     "5.3"
+    ]
+   },
+   {
+    "kind": "target",
+    "label": "L3 branch top",
+    "x": 145.6,
+    "y": 45.6,
+    "w": 2,
+    "h": 2,
+    "rules": [
+     "5.3"
+    ]
+   },
+   {
+    "kind": "target",
+    "label": "L4 branch top",
+    "x": 145.1,
+    "y": 70,
+    "w": 2,
+    "h": 2,
+    "rules": [
+     "5.3"
+    ]
+   },
+   {
+    "kind": "line",
+    "label": "Robot starting line (88 in past far face of REEF, assumed)",
+    "x1": 297.5,
+    "y1": 0,
+    "x2": 297.5,
+    "y2": 1,
+    "rules": [
+     "5.2"
+    ]
+   },
+   {
+    "kind": "rect",
+    "label": "BARGE truss",
+    "x": 323.4,
+    "y": 62,
+    "w": 44,
+    "h": 39,
+    "rules": [
+     "5.4"
+    ]
+   },
+   {
+    "kind": "target",
+    "label": "NET (4 ft wide, low point 76 in)",
+    "x": 321.4,
+    "y": 76,
+    "w": 48,
+    "h": 25,
+    "rules": [
+     "5.4.2"
+    ]
+   },
+   {
+    "kind": "rect",
+    "label": "Shallow CAGE (x position is mid field)",
+    "x": 341.75,
+    "y": 30.125,
+    "w": 7.375,
+    "h": 24,
+    "rules": [
+     "5.4.1"
+    ]
+   },
+   {
+    "kind": "rect",
+    "label": "Deep CAGE (x position is mid field)",
+    "x": 341.75,
+    "y": 3.125,
+    "w": 7.375,
+    "h": 24,
+    "rules": [
+     "5.4.1"
+    ]
+   },
+   {
+    "kind": "target",
+    "label": "CORAL STATION opening (corner, drawn at wall)",
+    "x": 0,
+    "y": 37.5,
+    "w": 2,
+    "h": 7,
+    "rules": [
+     "5.6.2"
+    ]
+   }
+  ]
+ },
+ "worksheet": [
+  {
+   "id": "field-1",
+   "answer": "The manual gives a nominal field of about 26 ft 5 in by 57 ft 6 7/8 in and says official drawings are exact. Two places do not say where a distance is measured from: REEF '12 ft' from the wall and the starting line '7 ft 4 in' from the REEF. Team drawings and field drawings were not available to compare.",
+   "rules": [
+    "5",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "confidence": "medium",
+   "verify": "Open the official field drawings and Layout and Marking Diagram and compare the REEF position and tag heights."
+  },
+  {
+   "id": "field-2",
+   "answer": "Yes. 22 AprilTags (36h11, IDs 1 to 22) on the CORAL STATIONS, PROCESSORS, every REEF face and the BARGE. There are also 6 CORAL MARKS and colored tape zones.",
+   "rules": [
+    "5.8",
+    "5.2"
+   ],
+   "confidence": "high",
+   "verify": "Figure 5-22."
+  },
+  {
+   "id": "field-3",
+   "answer": "No area is closed all match, but several are risky: opponents' REEF and BARGE ZONES (no contact), opponent CAGES (no touching in TELEOP, or in AUTO), both NETS and ANCHORS (no contact). In AUTO, past the BARGE ZONE you may not touch opponents. Only 1 robot at a time may be on the opponent's side beyond the BARGE ZONES. In the last 20 seconds do not touch an opponent on their CAGE.",
+   "rules": [
+    "G403",
+    "G405",
+    "G418",
+    "G419",
+    "G420",
+    "G421",
+    "G427",
+    "G428"
+   ],
+   "confidence": "high",
+   "verify": "Read G403 to G428 with Figure 5-4."
+  },
+  {
+   "id": "pieces-1",
+   "answer": "CORAL: PVC pipe 11 7/8 in long, 4 1/2 in outside, 4 in inside, 1.1 to 1.8 lb. ALGAE: rubber ball 16.25 in (plus or minus 1/4 in); weight is not stated.",
+   "rules": [
+    "5.7.1",
+    "5.7.2"
+   ],
+   "confidence": "high",
+   "verify": "Sections 5.7.1 and 5.7.2."
+  },
+  {
+   "id": "pieces-2",
+   "answer": "1 CORAL per robot. It must be fully supported by the robot. No ALGAE preload.",
+   "rules": [
+    "6.3.4.1",
+    "G303"
+   ],
+   "confidence": "high",
+   "verify": "6.3.4.1 B and G303 H."
+  },
+  {
+   "id": "pieces-3",
+   "answer": "CORAL: 126 total. 6 on CORAL MARKS, up to 6 preloaded, the rest (57 to 60 per alliance) behind the CORAL STATIONS. ALGAE: 18 total, 12 on the REEFS and 6 on top of the CORAL on the marks. So 12 CORAL and 18 ALGAE are on or in the field and robots at the start.",
+   "rules": [
+    "6.3.4.1",
+    "6.3.4.2"
+   ],
+   "confidence": "high",
+   "verify": "Figure 6-2."
+  },
+  {
+   "id": "pieces-4",
+   "answer": "Yes: at most 1 CORAL and 1 ALGAE at the same time. Exception: pushing scored CORAL in the trough while scoring more. Human players may store no more than 4 ALGAE.",
+   "rules": [
+    "G409",
+    "G435"
+   ],
+   "confidence": "high",
+   "verify": "G409."
+  },
+  {
+   "id": "pieces-5",
+   "answer": "Each L2 to L4 BRANCH holds 1 scored CORAL (12 per level per alliance, 36 total). The trough, NET and PROCESSOR have no stated limit beyond how many pieces exist. Unlike 2018, nothing caps a number of uses.",
+   "rules": [
+    "6.5.1",
+    "5.3"
+   ],
+   "confidence": "high",
+   "verify": "6.5.1."
+  },
+  {
+   "id": "pieces-6",
+   "answer": "A robot CONTROLS a piece if it is fully supported by, stuck in, on or under the robot, or if the robot pushes it on purpose to a place or direction (herding). Bulldozing, deflecting and accidental contact at the CORAL STATION are not control.",
+   "rules": [
+    "G409"
+   ],
+   "confidence": "high",
+   "verify": "G409 and its blue box."
+  },
+  {
+   "id": "pieces-7",
+   "answer": "Yes. CORAL may be launched only when your BUMPERS are partly in your REEF ZONE. ALGAE has no launch zone rule in the manual. No ejecting pieces off the field (ALGAE through the PROCESSOR is fine), no CORAL in the PROCESSOR, and no using CORAL to knock ALGAE off the REEF.",
+   "rules": [
+    "G412",
+    "G407",
+    "G406"
+   ],
+   "confidence": "high",
+   "verify": "G406, G407, G412."
+  },
+  {
+   "id": "points-1",
+   "answer": "LEAVE 3 (AUTO). CORAL AUTO/TELEOP: L1 3/2, L2 4/3, L3 6/4, L4 7/5. ALGAE: PROCESSOR 6, NET 4. End: PARK 2, shallow CAGE 6, deep CAGE 12. Also fouls give the opponent 2 or 6. LEAVE, PARK and CAGE use no game piece and count once per robot. CORAL and ALGAE repeat. No diminishing returns, but each branch fills up and PROCESSOR ALGAE helps the opponent get a NET chance.",
+   "rules": [
+    "Table 6-2",
+    "6.5",
+    "Table 6-3"
+   ],
+   "confidence": "high",
+   "verify": "Table 6-2."
+  },
+  {
+   "id": "points-2",
+   "answer": "CORAL: from your two CORAL STATIONS (fed by humans), the 3 CORAL MARKS on your side, or loose on the floor. ALGAE: off the REEF, from the CORAL MARKS, the floor, or entered by a human player. Nothing forbids picking up loose pieces anywhere, but you cannot remove CORAL from the opponent's REEF or ALGAE from their NET.",
+   "rules": [
+    "6.3.4",
+    "G433",
+    "G410",
+    "G420"
+   ],
+   "confidence": "medium",
+   "verify": "Look for any rule on taking ALGAE from the opponent's REEF; none was found."
+  },
+  {
+   "id": "points-3",
+   "answer": "CORAL on the REEF stays there. ALGAE through your PROCESSOR rolls into the opposing PROCESSOR AREA, so the opponent's human player controls it and may throw it into their NET or enter it onto the field (not in AUTO). They may store up to 4 there; extra ones must be moved or entered. Pieces leaving the field any other way are put back near where they left.",
+   "rules": [
+    "5.5",
+    "G404",
+    "G433",
+    "G435",
+    "6.8"
+   ],
+   "confidence": "high",
+   "verify": "5.5 and 6.8."
+  },
+  {
+   "id": "points-4",
+   "answer": "CORAL: your REEF, in the trough (L1) or on L2, L3, L4 branches. ALGAE: your PROCESSOR (robot) or your NET (robot or your human player).",
+   "rules": [
+    "5.3",
+    "5.4.2",
+    "5.5",
+    "6.1"
+   ],
+   "confidence": "high",
+   "verify": "Sections 5.3 to 5.5."
+  },
+  {
+   "id": "points-5",
+   "answer": "CORAL on L2 to L4 needs the branch inside the tube, not touching your robot or an ALGAE, 1 per branch. Trough CORAL must touch the trough or rest on one that does. NET ALGAE must be above or on the NET and not touching your robot. PROCESSOR ALGAE must pass the sensor. CORAL launching only from your REEF ZONE.",
+   "rules": [
+    "6.5.1",
+    "G412"
+   ],
+   "confidence": "high",
+   "verify": "6.5.1 and Figure 6-5."
+  },
+  {
+   "id": "points-6",
+   "answer": "No multipliers. Bonuses: AUTO values for CORAL are higher than TELEOP, and Ranking Points reward thresholds. The Coopertition Bonus lowers the CORAL RP need to 3 levels and ranks as a tiebreaker.",
+   "rules": [
+    "Table 6-2",
+    "6.5.3"
+   ],
+   "confidence": "high",
+   "verify": "6.5.3."
+  },
+  {
+   "id": "points-7",
+   "answer": "LEAVE is AUTO only. Higher CORAL values are AUTO only. PARK and CAGE points are judged at the end of the match. ALGAE values do not change.",
+   "rules": [
+    "Table 6-2",
+    "6.5.2"
+   ],
+   "confidence": "high",
+   "verify": "Table 6-2."
+  },
+  {
+   "id": "points-8",
+   "answer": "Alliance members can all add to one RP (BARGE points and CORAL counts are totals). CAGE criteria allow touching another robot that also qualifies for CAGE points, a partner pushed into you by an illegal opponent contact, or an opponent. Lifting a partner is not given its own points, and a lifted partner not touching a CAGE would not meet the one-CAGE rule. A buddy climb therefore looks hard to score.",
+   "rules": [
+    "6.5.2",
+    "Table 6-2"
+   ],
+   "confidence": "medium",
+   "verify": "Watch Q&A about robot-on-robot climbing."
+  },
+  {
+   "id": "robot-1",
+   "answer": "No time limit on extension was found. Height and reach limits apply the whole match.",
+   "rules": [
+    "R105",
+    "G415"
+   ],
+   "confidence": "medium",
+   "verify": "Search section 7.4.3 for any timed limit."
+  },
+  {
+   "id": "robot-2",
+   "answer": "Up to 18 in past the ROBOT PERIMETER anywhere, any time. No zone-only extension and no in-match height limit were found. Robots still may not reach outside the field except briefly into the CHUTE.",
+   "rules": [
+    "R105",
+    "G415",
+    "G413"
+   ],
+   "confidence": "medium",
+   "verify": "R104 limits height only in the starting configuration."
+  },
+  {
+   "id": "penalties-1",
+   "answer": "Two point fouls: MINOR FOUL (2) and MAJOR FOUL (6), given to the opponent. Also VERBAL WARNING, YELLOW CARD, RED CARD, DISABLED, DISQUALIFIED and losing RP eligibility.",
+   "rules": [
+    "Table 6-3",
+    "6.6"
+   ],
+   "confidence": "high",
+   "verify": "Table 6-3."
+  },
+  {
+   "id": "penalties-2",
+   "answer": "Yes. AUTO: fully past the BARGE ZONE, no opponent contact (G403). Contact with an opponent in their REEF or BARGE ZONE is a MAJOR FOUL on you (G427). CORAL launching only from your REEF ZONE (G412). Only 1 robot beyond the BARGE ZONES on the opponent's side (G421). CAGE protection in the last 20 seconds (G428).",
+   "rules": [
+    "G403",
+    "G412",
+    "G421",
+    "G427",
+    "G428"
+   ],
+   "confidence": "high",
+   "verify": "Each rule's wording on 'partially' versus 'fully' inside."
+  },
+  {
+   "id": "penalties-3",
+   "answer": "Fouls for crossing the HUMAN STARTING LINE or touching the robot in AUTO (feeding CORAL is OK), leaving your area, reaching into the CHUTE, using pieces to disrupt, entering pieces the wrong way, storing over 4 ALGAE, damaging pieces. ALGAE throwing is allowed only from your PROCESSOR AREA and not in AUTO; throwing it at an opponent robot can draw a card. Human players stay in the ALLIANCE AREA (including CORAL STATION AREAS) or PROCESSOR AREA. The manual does not describe any allowed direct touching of a robot, and entering the field before the green lights is banned.",
+   "rules": [
+    "G101",
+    "G401",
+    "G402",
+    "G404",
+    "G429",
+    "G431",
+    "G432",
+    "G433",
+    "G435",
+    "G408",
+    "G211"
+   ],
+   "confidence": "high",
+   "verify": "Section 7.4.5."
+  },
+  {
+   "id": "penalties-4",
+   "answer": "Likely common ones (estimate): contact in a REEF or BARGE ZONE, pinning over 3 seconds, holding 2 CORAL, reaching past 18 in, a second defender across the field, and reaching into an opponent's perimeter.",
+   "rules": [
+    "G427",
+    "G425",
+    "G409",
+    "G415",
+    "G421",
+    "G422"
+   ],
+   "confidence": "medium",
+   "verify": "This is a judgment call; watch early matches."
+  },
+  {
+   "id": "penalties-5",
+   "answer": "A second YELLOW CARD; leaving a part behind on purpose; damaging or tipping so the opponent cannot drive; someone else operating your robot for more than a moment; playing with an uninspected robot; repeated match throwing; egregious behavior.",
+   "rules": [
+    "G209",
+    "G423",
+    "G424",
+    "G430",
+    "G303",
+    "I102",
+    "G211",
+    "6.6.1"
+   ],
+   "confidence": "high",
+   "verify": "Search the manual for 'RED CARD'."
+  },
+  {
+   "id": "penalties-6",
+   "answer": "Deliberate or damaging contact, tipping or entangling, touching the robot in AUTO, ALGAE on the opponent REEF, repeat safety or conduct warnings, bad equipment, colluding for RP, excessive piece control, and egregious behavior.",
+   "rules": [
+    "G402",
+    "G411",
+    "G423",
+    "G424",
+    "G206",
+    "G302",
+    "G409",
+    "G211"
+   ],
+   "confidence": "high",
+   "verify": "Search the manual for 'YELLOW CARD'."
+  },
+  {
+   "id": "penalties-7",
+   "answer": "YELLOW is a warning that stays with the team; a second becomes RED. RED disqualifies the team for that match (0 points and 0 RP in qualification). In playoffs cards go to the whole alliance and a red zeroes the alliance's match points.",
+   "rules": [
+    "6.6.1",
+    "6.6.3",
+    "Table 6-3"
+   ],
+   "confidence": "high",
+   "verify": "Section 6.6."
+  },
+  {
+   "id": "penalties-8",
+   "answer": "Yes. YELLOW CARDS are cleared at the end of Practice, Qualification and division Playoff matches. VERBAL WARNINGS clear after Practice but carry from Qualification on.",
+   "rules": [
+    "6.6.1"
+   ],
+   "confidence": "high",
+   "verify": "6.6.1."
+  },
+  {
+   "id": "penalties-9",
+   "answer": "Yes. The human player in the PROCESSOR AREA can throw ALGAE that came from the opponent's PROCESSOR into your NET for 4 points, in TELEOP only.",
+   "rules": [
+    "6.1",
+    "G404",
+    "G433"
+   ],
+   "confidence": "high",
+   "verify": "6.1 and Figure 5-22 for where they stand."
+  },
+  {
+   "id": "penalties-10",
+   "answer": "Up to 5 people: 1 COACH (any member), 1 TECHNICIAN (any member), and up to 3 DRIVERS or HUMAN PLAYERS (students). Only 1 may be a non-student. The technician helps with setup and troubleshooting and may stand in as human player if the alliance is short of students.",
+   "rules": [
+    "6.2",
+    "Table 6-1"
+   ],
+   "confidence": "high",
+   "verify": "Table 6-1."
+  },
+  {
+   "id": "penalties-11",
+   "answer": "ARENA FAULT that affects the outcome, stops for expected field damage or injury, or certain playoff ties. A robot not turning on, being absent or tipping is not listed, so no replay (estimate from the list). A robot radio drop counts only if it impairs other robots for over 8 seconds.",
+   "rules": [
+    "10.2",
+    "T201"
+   ],
+   "confidence": "medium",
+   "verify": "Read 10.2; it does not list your own robot failures either way."
+  },
+  {
+   "id": "penalties-12",
+   "answer": "RED CARD, no drive team at a qualification match, or not passing inspection. Match throwing rules and others can end in RED.",
+   "rules": [
+    "Table 6-3",
+    "G208",
+    "I102",
+    "10.5.3"
+   ],
+   "confidence": "high",
+   "verify": "Table 6-3."
+  },
+  {
+   "id": "penalties-13",
+   "answer": "Only step on the field when the lights are green, use gates and never step over the guardrail, do not climb or hang on field parts, never enable or tether on the field, wear safety glasses at events, carts must fit a 30 in door (only small carts on the field), and pieces must be removable with the robot off.",
+   "rules": [
+    "G101",
+    "G102",
+    "G103",
+    "G104",
+    "E101",
+    "E702",
+    "E706",
+    "R204"
+   ],
+   "confidence": "high",
+   "verify": "Sections 7.1 and 14."
+  },
+  {
+   "id": "construction-1",
+   "answer": "Bumper padding must fill the zone from 2 1/2 to 5 3/4 in above the floor, measured as if on a flat floor. Padding is at least 4 1/2 in tall. Inspection tolerance is 1/4 in.",
+   "rules": [
+    "R405",
+    "R402",
+    "G414"
+   ],
+   "confidence": "high",
+   "verify": "Figure 8-6."
+  },
+  {
+   "id": "construction-2",
+   "answer": "Bumpers cover the whole perimeter; gaps under 1 1/4 in are allowed only if corners are filled with uncompressed padding reaching at least 2 1/4 in from the corner.",
+   "rules": [
+    "R401",
+    "R406"
+   ],
+   "confidence": "high",
+   "verify": "Figures 8-3 and 8-7."
+  },
+  {
+   "id": "construction-3",
+   "answer": "115 lb without bumpers and battery; 135 lb with bumpers. Dimensions do not change with weight. Extra mechanisms can be inspected up to 150 lb total.",
+   "rules": [
+    "R103",
+    "R408",
+    "I103"
+   ],
+   "confidence": "high",
+   "verify": "R103."
+  },
+  {
+   "id": "construction-4",
+   "answer": "ROBOT PERIMETER no more than 120 in, height no more than 42 in, nothing outside the perimeter except bumpers and minor protrusions.",
+   "rules": [
+    "R104",
+    "R102"
+   ],
+   "confidence": "high",
+   "verify": "R104."
+  },
+  {
+   "id": "construction-5",
+   "answer": "Up to 18 in beyond the perimeter in any horizontal direction. No height limit during play was found.",
+   "rules": [
+    "R105",
+    "G415"
+   ],
+   "confidence": "medium",
+   "verify": "Confirm nothing in 7.4.3 limits height."
+  },
+  {
+   "id": "construction-6",
+   "answer": "No game specific part limits like a minibot. General limits: $600 per item, legal motors and control parts only, mechanisms built after Kickoff, and no damaging traction devices.",
+   "rules": [
+    "R301",
+    "R302",
+    "R501",
+    "R201"
+   ],
+   "confidence": "high",
+   "verify": "Section 8."
+  },
+  {
+   "id": "construction-7",
+   "answer": "Any number of legal motors from Table 8-1, but no more than 4 propulsion motors. Swerve steering motors do not count as propulsion.",
+   "rules": [
+    "R501",
+    "R502"
+   ],
+   "confidence": "high",
+   "verify": "R501 and R502."
+  },
+  {
+   "id": "auto-1",
+   "answer": "Robots start with BUMPERS over their ROBOT STARTING LINE, a line across the field between the REEF and BARGE. No element must be touched. Robots may not be attached to field elements. In AUTO, do not touch opponents once fully past the BARGE ZONE, and never their CAGES.",
+   "rules": [
+    "G303",
+    "G403",
+    "G405",
+    "5.2"
+   ],
+   "confidence": "high",
+   "verify": "Figure 5-4."
+  },
+  {
+   "id": "auto-2",
+   "answer": "LEAVE (3), CORAL L1 3, L2 4, L3 6, L4 7, and ALGAE: PROCESSOR 6 or NET 4 by robot. Human players cannot throw ALGAE in AUTO.",
+   "rules": [
+    "Table 6-2",
+    "G404"
+   ],
+   "confidence": "high",
+   "verify": "Table 6-2."
+  },
+  {
+   "id": "auto-3",
+   "answer": "CORAL is worth 1 to 2 more points in AUTO, LEAVE only exists in AUTO, AUTO feeds its own Ranking Point, and LEAVE plus AUTO CORAL is a ranking and playoff tiebreaker.",
+   "rules": [
+    "Table 6-2",
+    "Table 10-1",
+    "Table 10-3"
+   ],
+   "confidence": "high",
+   "verify": "Table 10-1."
+  },
+  {
+   "id": "auto-4",
+   "answer": "No rule caps AUTO. A very strong but imaginable alliance: 3 LEAVE (9) plus about 9 L4 CORAL (63) is about 72 points. Filling all 12 L4 (84) in 15 seconds is not realistic. Estimate.",
+   "rules": [
+    "Table 6-2"
+   ],
+   "confidence": "medium",
+   "verify": "Time a cycle in simulation; 15 s allows about 2 to 4 CORAL per robot."
+  },
+  {
+   "id": "auto-5",
+   "answer": "Split the REEF faces and the two CORAL STATIONS so paths do not cross, have weaker robots at least LEAVE (needed for the AUTO RP), and one robot could clear ALGAE from faces the others need.",
+   "rules": [
+    "Table 6-2",
+    "G403"
+   ],
+   "confidence": "medium",
+   "verify": "Draw each robot's path on Figure 5-4."
+  },
+  {
+   "id": "auto-6",
+   "answer": "Only by feeding CORAL through the CORAL STATION. They may not otherwise interact with the robot or console, or enter ALGAE.",
+   "rules": [
+    "G402",
+    "G404",
+    "G401"
+   ],
+   "confidence": "high",
+   "verify": "G402."
+  },
+  {
+   "id": "teleop-1",
+   "answer": "Mostly independent cycles, but shared goals reward coordination: CORAL RP needs counts spread across levels, BARGE RP needs points from at least 2 robots (or deep plus 2 parks), and robots should not fight over the same branches or cages.",
+   "rules": [
+    "Table 6-2"
+   ],
+   "confidence": "medium",
+   "verify": "Practice calling out levels and faces."
+  },
+  {
+   "id": "teleop-2",
+   "answer": "No rule sets one. Practical limits: 12 branches per level, 1 CORAL and 1 ALGAE at a time, and time.",
+   "rules": [
+    "6.5.1",
+    "G409"
+   ],
+   "confidence": "medium",
+   "verify": "See teleop-3."
+  },
+  {
+   "id": "teleop-3",
+   "answer": "Estimate: about 120 s of scoring (135 minus about 15 to climb). Elite cycle about 6 s (2.5 travel, 1 acquire, 1 score, 1.5 lineup) gives 20 tries, about 18 scored at 90 percent: 12 L4 (60) plus 6 L3 (24) plus deep CAGE (12) is about 96. A good robot at 9 s and 75 percent: about 10 L4 (50) plus 12 is about 62.",
+   "rules": [
+    "Table 6-2",
+    "5.3"
+   ],
+   "confidence": "low",
+   "verify": "Measure real cycle times with a prototype or a driver practice."
+  },
+  {
+   "id": "teleop-4",
+   "answer": "Estimate for a top alliance: 36 branches filled (60 + 48 + 36 = 144 if all TELEOP) plus some trough, about 6 to 9 NET ALGAE (24 to 36), and 3 deep climbs (36): roughly 200 to 230. AUTO points add a bit on top.",
+   "rules": [
+    "Table 6-2",
+    "6.3.4"
+   ],
+   "confidence": "low",
+   "verify": "Run the cycle calculator for 3 robots."
+  },
+  {
+   "id": "teleop-5",
+   "answer": "CORAL cycles stay on your half: station in your corner to your REEF, about 12 to 15 ft each way (estimate). NET and CAGE work is at mid field. You never need to cross to the opponent side to score.",
+   "rules": [
+    "5.1",
+    "5.3",
+    "5.6.2",
+    "5.4"
+   ],
+   "confidence": "medium",
+   "verify": "Measure on field CAD."
+  },
+  {
+   "id": "teleop-6",
+   "answer": "Yes. ALGAE on the REEF blocks branches, so clear it before or while filling those faces. For CORAL RP get 7 on each needed level, not just L4. Get early PROCESSOR ALGAE for Coopertition, knowing it feeds the opponent's NET. Climb last.",
+   "rules": [
+    "6.5.1",
+    "6.5.3",
+    "Table 6-2",
+    "5.5"
+   ],
+   "confidence": "medium",
+   "verify": "Look at Figure 6-3 for which branches ALGAE sits on."
+  },
+  {
+   "id": "teleop-7",
+   "answer": "Drivers stand behind a clear panel above a 36 3/4 in diamond plate base at their own wall. The REEF is 12 ft away and may hide the far faces and floor items behind it; the BARGE is farther. Camera or auto-align help is likely worthwhile (estimate).",
+   "rules": [
+    "5.6.1",
+    "5.3"
+   ],
+   "confidence": "low",
+   "verify": "Stand at a mock driver station height with a mock REEF."
+  },
+  {
+   "id": "teleop-8",
+   "answer": "Likely choke points (estimate): CORAL STATION corners, the lane between REEF and wall, the BARGE and CAGE area, and the PROCESSOR. The REEF base is something to press against while scoring (no grabbing), and contact from opponents is penalized while you are in your REEF ZONE.",
+   "rules": [
+    "G417",
+    "G427",
+    "5.3"
+   ],
+   "confidence": "medium",
+   "verify": "G427 protection covers being partly in the zone."
+  },
+  {
+   "id": "endgame-1",
+   "answer": "PARK 2, shallow CAGE 6, deep CAGE 12, and the BARGE RP at 16 BARGE points. CORAL and ALGAE can still be scored.",
+   "rules": [
+    "Table 6-2",
+    "6.5.2"
+   ],
+   "confidence": "high",
+   "verify": "6.5.2."
+  },
+  {
+   "id": "endgame-2",
+   "answer": "Yes: in the last 20 seconds touching an opponent who is on their CAGE is a MAJOR FOUL and gives them the BARGE RP. CAGE and ANCHOR rules apply to climbing, and reaching out of bounds after the buzzer can draw a card.",
+   "rules": [
+    "G428",
+    "G418",
+    "G419",
+    "G211"
+   ],
+   "confidence": "high",
+   "verify": "G428."
+  },
+  {
+   "id": "tournament-1",
+   "answer": "Ranking Score is average Ranking Points per match: Win 3, Tie 1, plus 1 each for AUTO, CORAL and BARGE RP. Maximum 6 per match.",
+   "rules": [
+    "Table 6-2",
+    "10.5.3"
+   ],
+   "confidence": "high",
+   "verify": "10.5.3."
+  },
+  {
+   "id": "tournament-2",
+   "answer": "In order: average Coopertition Bonus points, average match points without fouls, average LEAVE plus AUTO CORAL points, average BARGE points, then random.",
+   "rules": [
+    "Table 10-1"
+   ],
+   "confidence": "high",
+   "verify": "Table 10-1."
+  },
+  {
+   "id": "tournament-3",
+   "answer": "Yes, legal defense: block paths in open field, push robots outside their protected zones, block a single area, pin up to 3 seconds. Only 1 defender on their side, no zone contact, and 2 partners may not close off a major part of play.",
+   "rules": [
+    "G421",
+    "G425",
+    "G426",
+    "G427"
+   ],
+   "confidence": "medium",
+   "verify": "G426 limits."
+  },
+  {
+   "id": "tournament-4",
+   "answer": "Build for deep CAGE (12, needs only 4 more from 2 parks or a partner), a reliable AUTO with CORAL (still needs partners to LEAVE), and fast CORAL on several levels, especially L1 to L4 flexibility. Win points come from raw scoring. Estimate.",
+   "rules": [
+    "Table 6-2"
+   ],
+   "confidence": "medium",
+   "verify": "Compare each archetype's solo RP potential."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "How long are AUTO and TELEOP?",
+   "choices": [
+    "15 s and 2:15",
+    "15 s and 2:30",
+    "20 s and 2:10",
+    "30 s and 2:00"
+   ],
+   "answer": 0,
+   "explanation": "AUTO is 15 seconds and TELEOP is 2 minutes 15 seconds.",
+   "rule": "6.4",
+   "difficulty": "easy"
+  },
+  {
+   "q": "How many points is a CORAL on L4 worth in TELEOP?",
+   "choices": [
+    "7",
+    "5",
+    "4",
+    "6"
+   ],
+   "answer": 1,
+   "explanation": "L4 is 7 in AUTO and 5 in TELEOP.",
+   "rule": "Table 6-2",
+   "difficulty": "easy"
+  },
+  {
+   "q": "How many points is ALGAE in your PROCESSOR worth?",
+   "choices": [
+    "4 in any period",
+    "2 in TELEOP",
+    "6 in any period",
+    "6 in AUTO and 4 in TELEOP"
+   ],
+   "answer": 2,
+   "explanation": "PROCESSOR is 6 in both periods; NET is 4.",
+   "rule": "Table 6-2",
+   "difficulty": "easy"
+  },
+  {
+   "q": "Where does ALGAE go after passing through your PROCESSOR?",
+   "choices": [
+    "Back onto your REEF",
+    "To your own human player",
+    "Out of play for the rest of the match",
+    "Into the opposing PROCESSOR AREA"
+   ],
+   "answer": 3,
+   "explanation": "It rolls to the opponent's human player, who can score it in their NET.",
+   "rule": "5.5",
+   "difficulty": "medium"
+  },
+  {
+   "q": "How much is a deep CAGE climb worth?",
+   "choices": [
+    "6",
+    "12",
+    "16",
+    "10"
+   ],
+   "answer": 1,
+   "explanation": "Shallow is 6, deep is 12.",
+   "rule": "Table 6-2",
+   "difficulty": "easy"
+  },
+  {
+   "q": "What earns the BARGE RP?",
+   "choices": [
+    "At least 16 BARGE points",
+    "All 3 robots on CAGES",
+    "At least 12 BARGE points",
+    "Two deep climbs only"
+   ],
+   "answer": 0,
+   "explanation": "16 BARGE points from PARK and CAGE points (higher at some championship events).",
+   "rule": "Table 6-2",
+   "difficulty": "medium"
+  },
+  {
+   "q": "Without Coopertition, what earns the CORAL RP?",
+   "choices": [
+    "7 CORAL total",
+    "28 CORAL on any levels",
+    "At least 7 CORAL on each of the 4 levels",
+    "5 CORAL on each level"
+   ],
+   "answer": 2,
+   "explanation": "Seven on every level; Coopertition lowers it to 3 levels.",
+   "rule": "Table 6-2",
+   "difficulty": "medium"
+  },
+  {
+   "q": "What triggers the Coopertition Bonus?",
+   "choices": [
+    "2 ALGAE in your own PROCESSOR only",
+    "At least 2 ALGAE scored in EACH alliance's PROCESSOR",
+    "4 ALGAE in either NET",
+    "Both alliances getting the AUTO RP"
+   ],
+   "answer": 1,
+   "explanation": "Both processors need at least 2.",
+   "rule": "6.5.3",
+   "difficulty": "medium"
+  },
+  {
+   "q": "What does the AUTO RP require?",
+   "choices": [
+    "Any one robot LEAVES",
+    "All robots score a CORAL",
+    "3 CORAL scored in AUTO",
+    "All non-BYPASSED robots LEAVE and at least 1 CORAL is scored"
+   ],
+   "answer": 3,
+   "explanation": "Both parts are needed.",
+   "rule": "Table 6-2",
+   "difficulty": "medium"
+  },
+  {
+   "q": "A robot hangs from a CAGE. Which situation loses its CAGE points?",
+   "choices": [
+    "Touching the carpet",
+    "Touching an ALGAE",
+    "Touching another qualified robot",
+    "Touching an opponent robot"
+   ],
+   "answer": 0,
+   "explanation": "CAGE points require no carpet contact; the others are allowed.",
+   "rule": "6.5.2",
+   "difficulty": "medium"
+  },
+  {
+   "q": "A CORAL scored on L3 is also touching an ALGAE. What happens?",
+   "choices": [
+    "It counts as normal",
+    "It counts as L1",
+    "It is not scored while they touch",
+    "The ALGAE scores too"
+   ],
+   "answer": 2,
+   "explanation": "L2 to L4 CORAL may not be touching an ALGAE.",
+   "rule": "6.5.1",
+   "difficulty": "hard"
+  },
+  {
+   "q": "How many Ranking Points is a qualification win worth?",
+   "choices": [
+    "2",
+    "3",
+    "4",
+    "1"
+   ],
+   "answer": 1,
+   "explanation": "Win 3, tie 1.",
+   "rule": "Table 6-2",
+   "difficulty": "easy"
+  },
+  {
+   "q": "What is the first tiebreaker after Ranking Score?",
+   "choices": [
+    "Average match points",
+    "Average BARGE points",
+    "Average Coopertition Bonus points",
+    "Average AUTO points"
+   ],
+   "answer": 2,
+   "explanation": "Coopertition comes second in Table 10-1.",
+   "rule": "Table 10-1",
+   "difficulty": "hard"
+  },
+  {
+   "q": "How many points is a MAJOR FOUL worth, and who gets it?",
+   "choices": [
+    "6 to the opponent",
+    "5 to the opponent",
+    "6 taken from your score",
+    "2 to the opponent"
+   ],
+   "answer": 0,
+   "explanation": "MINOR is 2, MAJOR is 6, both credited to the opponent.",
+   "rule": "Table 6-3",
+   "difficulty": "easy"
+  },
+  {
+   "q": "How many game pieces may a robot control at once?",
+   "choices": [
+    "1 piece total",
+    "2 CORAL",
+    "Any number of ALGAE",
+    "1 CORAL and 1 ALGAE"
+   ],
+   "answer": 3,
+   "explanation": "The limit is one of each.",
+   "rule": "G409",
+   "difficulty": "easy"
+  },
+  {
+   "q": "When may a robot launch CORAL?",
+   "choices": [
+    "Any time on your half",
+    "Only with BUMPERS partly in your REEF ZONE",
+    "Only when fully inside your REEF ZONE",
+    "Only in AUTO"
+   ],
+   "answer": 1,
+   "explanation": "Partly in your own REEF ZONE is enough.",
+   "rule": "G412",
+   "difficulty": "medium"
+  },
+  {
+   "q": "How long may you pin an opponent?",
+   "choices": [
+    "5 seconds",
+    "10 seconds",
+    "3 seconds",
+    "Not at all"
+   ],
+   "answer": 2,
+   "explanation": "Over 3 seconds is a MINOR FOUL, then MAJOR FOULS.",
+   "rule": "G425",
+   "difficulty": "easy"
+  },
+  {
+   "q": "You contact an opponent who is partly in their REEF ZONE because they drove into you. Result?",
+   "choices": [
+    "MAJOR FOUL on you",
+    "No foul, they started it",
+    "MINOR FOUL on them",
+    "Foul only if damage occurs"
+   ],
+   "answer": 0,
+   "explanation": "G427 applies no matter who initiates contact.",
+   "rule": "G427",
+   "difficulty": "medium"
+  },
+  {
+   "q": "How many of your robots may be on the opponent's side, fully beyond the BARGE ZONES?",
+   "choices": [
+    "2",
+    "1",
+    "3",
+    "0"
+   ],
+   "answer": 1,
+   "explanation": "Only one at a time.",
+   "rule": "G421",
+   "difficulty": "medium"
+  },
+  {
+   "q": "You knock a scored CORAL off the opponent's REEF. What happens?",
+   "choices": [
+    "MINOR FOUL",
+    "YELLOW CARD only",
+    "MAJOR FOUL per CORAL and they get the CORAL RP",
+    "Nothing if accidental in your path"
+   ],
+   "answer": 2,
+   "explanation": "De-scoring is costly.",
+   "rule": "G410",
+   "difficulty": "medium"
+  },
+  {
+   "q": "In AUTO, a drive team member adjusts the robot's console (not for safety). Penalty?",
+   "choices": [
+    "VERBAL WARNING",
+    "MINOR FOUL only",
+    "RED CARD",
+    "MINOR FOUL and YELLOW CARD"
+   ],
+   "answer": 3,
+   "explanation": "G402 is both a foul and a card.",
+   "rule": "G402",
+   "difficulty": "hard"
+  },
+  {
+   "q": "Where may ALGAE be entered onto the field from?",
+   "choices": [
+    "The CORAL STATION",
+    "Only your PROCESSOR AREA, by a human player",
+    "Anywhere in the ALLIANCE AREA",
+    "The scoring table"
+   ],
+   "answer": 1,
+   "explanation": "ALGAE only from the PROCESSOR AREA, CORAL only through the CORAL STATION.",
+   "rule": "G433",
+   "difficulty": "medium"
+  },
+  {
+   "q": "What is the maximum ROBOT PERIMETER at the start?",
+   "choices": [
+    "120 in",
+    "110 in",
+    "112 in",
+    "125 in"
+   ],
+   "answer": 0,
+   "explanation": "R104 sets 120 in.",
+   "rule": "R104",
+   "difficulty": "easy"
+  },
+  {
+   "q": "What is the maximum height in STARTING CONFIGURATION?",
+   "choices": [
+    "30 in",
+    "48 in",
+    "42 in",
+    "52 in"
+   ],
+   "answer": 2,
+   "explanation": "3 ft 6 in.",
+   "rule": "R104",
+   "difficulty": "easy"
+  },
+  {
+   "q": "What is the robot weight limit without bumpers and battery?",
+   "choices": [
+    "125 lb",
+    "135 lb",
+    "120 lb",
+    "115 lb"
+   ],
+   "answer": 3,
+   "explanation": "115 lb; 135 lb with bumpers.",
+   "rule": "R103",
+   "difficulty": "easy"
+  },
+  {
+   "q": "How far may a robot extend beyond its perimeter?",
+   "choices": [
+    "12 in",
+    "18 in",
+    "24 in",
+    "16 in"
+   ],
+   "answer": 1,
+   "explanation": "1 ft 6 in.",
+   "rule": "R105",
+   "difficulty": "easy"
+  },
+  {
+   "q": "Where is the BUMPER ZONE?",
+   "choices": [
+    "2 1/2 to 5 3/4 in above the floor",
+    "0 to 7 1/2 in",
+    "1 to 6 in",
+    "4 to 8 in"
+   ],
+   "answer": 0,
+   "explanation": "R405 defines the zone.",
+   "rule": "R405",
+   "difficulty": "medium"
+  },
+  {
+   "q": "How far may bumpers extend from the ROBOT PERIMETER?",
+   "choices": [
+    "3 1/4 in",
+    "5 in",
+    "4 in",
+    "2 1/4 in"
+   ],
+   "answer": 2,
+   "explanation": "4 in max; hard parts only 1 1/4 in.",
+   "rule": "R403",
+   "difficulty": "medium"
+  },
+  {
+   "q": "What is the maximum weight with bumpers?",
+   "choices": [
+    "130 lb",
+    "150 lb",
+    "125 lb",
+    "135 lb"
+   ],
+   "answer": 3,
+   "explanation": "150 lb is the inspection total for spare mechanisms, not the match limit.",
+   "rule": "R408",
+   "difficulty": "medium"
+  },
+  {
+   "q": "Which motor limit is in the rules?",
+   "choices": [
+    "6 motors total",
+    "No more than 4 propulsion motors",
+    "8 brushless motors max",
+    "No limits of any kind"
+   ],
+   "answer": 1,
+   "explanation": "Legal motors are unlimited in count except propulsion.",
+   "rule": "R502",
+   "difficulty": "medium"
+  },
+  {
+   "q": "What is the most one non-KOP item may cost (fair market value)?",
+   "choices": [
+    "$500",
+    "$400",
+    "$600",
+    "$750"
+   ],
+   "answer": 2,
+   "explanation": "R301 sets $600.",
+   "rule": "R301",
+   "difficulty": "medium"
+  },
+  {
+   "q": "Minimum bumper team number height?",
+   "choices": [
+    "3 3/4 in",
+    "4 1/2 in",
+    "2 1/4 in",
+    "5 1/4 in"
+   ],
+   "answer": 0,
+   "explanation": "White numerals at least 3 3/4 in high with 1/2 in stroke.",
+   "rule": "R412",
+   "difficulty": "hard"
+  },
+  {
+   "q": "May you use a swerve module design you made before Kickoff?",
+   "choices": [
+    "Yes, always",
+    "No, never",
+    "Yes if the source files were public before Kickoff, and you build it after Kickoff",
+    "Yes if it was built at school"
+   ],
+   "answer": 2,
+   "explanation": "Public pre-Kickoff designs are allowed; MAJOR MECHANISMS must be built after Kickoff.",
+   "rule": "R303",
+   "difficulty": "hard"
+  }
+ ],
+ "capabilities": [
+  {
+   "id": "drive",
+   "name": "Reliable drivetrain",
+   "subsystem": "drivetrain",
+   "enables": [
+    "leave",
+    "park"
+   ],
+   "difficulty": 1,
+   "notes": "LEAVE and PARK need only driving. Swerve helps lineup."
+  },
+  {
+   "id": "station-intake",
+   "name": "Receive CORAL from the CORAL STATION",
+   "subsystem": "intake",
+   "enables": [
+    "coral-l1-auto",
+    "coral-l1-teleop",
+    "coral-l2-auto",
+    "coral-l2-teleop",
+    "coral-l3-auto",
+    "coral-l3-teleop",
+    "coral-l4-auto",
+    "coral-l4-teleop"
+   ],
+   "difficulty": 1,
+   "notes": "Opening bottom is 37.5 in. A passive funnel can work."
+  },
+  {
+   "id": "ground-coral",
+   "name": "Ground intake for CORAL",
+   "subsystem": "intake",
+   "enables": [
+    "coral-l1-auto",
+    "coral-l1-teleop",
+    "coral-l4-auto",
+    "coral-l4-teleop"
+   ],
+   "difficulty": 3,
+   "notes": "Faster multi-CORAL AUTO and picking up misses."
+  },
+  {
+   "id": "score-l1",
+   "name": "Place CORAL in the trough (L1)",
+   "subsystem": "scoring",
+   "enables": [
+    "coral-l1-auto",
+    "coral-l1-teleop"
+   ],
+   "difficulty": 1,
+   "notes": "18 in front edge; a simple dumper."
+  },
+  {
+   "id": "score-l23",
+   "name": "Place CORAL on L2 and L3",
+   "subsystem": "scoring",
+   "enables": [
+    "coral-l2-auto",
+    "coral-l2-teleop",
+    "coral-l3-auto",
+    "coral-l3-teleop"
+   ],
+   "difficulty": 3,
+   "notes": "35 degree branches near 32 and 48 in."
+  },
+  {
+   "id": "score-l4",
+   "name": "Place CORAL on L4",
+   "subsystem": "scoring",
+   "enables": [
+    "coral-l4-auto",
+    "coral-l4-teleop"
+   ],
+   "difficulty": 4,
+   "notes": "72 in vertical branch from a 42 in start: needs an elevator or arm."
+  },
+  {
+   "id": "clear-algae",
+   "name": "Knock or pull ALGAE off the REEF",
+   "subsystem": "scoring",
+   "enables": [
+    "coral-l2-auto",
+    "coral-l2-teleop",
+    "coral-l3-auto",
+    "coral-l3-teleop"
+   ],
+   "difficulty": 2,
+   "notes": "Opens blocked branches. A CORAL may not be the tool (G406)."
+  },
+  {
+   "id": "algae-handle",
+   "name": "Pick up and hold ALGAE",
+   "subsystem": "intake",
+   "enables": [
+    "algae-processor",
+    "algae-net"
+   ],
+   "difficulty": 3,
+   "notes": "16.25 in ball takes space."
+  },
+  {
+   "id": "processor",
+   "name": "Score ALGAE in the PROCESSOR",
+   "subsystem": "scoring",
+   "enables": [
+    "algae-processor"
+   ],
+   "difficulty": 2,
+   "notes": "Lift the ball over a 7 in sill into a 28 by 20 in opening."
+  },
+  {
+   "id": "net",
+   "name": "Shoot or place ALGAE in the NET",
+   "subsystem": "scoring",
+   "enables": [
+    "algae-net"
+   ],
+   "difficulty": 4,
+   "notes": "Net low point is 76 in; needs height or a launcher."
+  },
+  {
+   "id": "shallow",
+   "name": "Hang from a shallow CAGE",
+   "subsystem": "endgame",
+   "enables": [
+    "shallow-cage"
+   ],
+   "difficulty": 3,
+   "notes": "Cage bottom at 30 in."
+  },
+  {
+   "id": "deep",
+   "name": "Hang from a deep CAGE",
+   "subsystem": "endgame",
+   "enables": [
+    "deep-cage"
+   ],
+   "difficulty": 4,
+   "notes": "12 points and most of the BARGE RP; cage hangs from chain and swings."
+  },
+  {
+   "id": "multi-auto",
+   "name": "Multi-CORAL AUTO with vision",
+   "subsystem": "other",
+   "enables": [
+    "coral-l4-auto",
+    "leave"
+   ],
+   "difficulty": 4,
+   "notes": "Uses AprilTags on the REEF and stations."
+  }
+ ],
+ "archetypes": [
+  {
+   "id": "mvr",
+   "name": "Minimum viable robot: drive and tip into trough",
+   "description": "Drivetrain plus a simple chute or tray that catches CORAL from the station and tips it into L1. AUTO: drive, and try one L1.",
+   "capabilities": [
+    "drive",
+    "station-intake",
+    "score-l1"
+   ],
+   "estPointsPerMatch": {
+    "low": 8,
+    "high": 25
+   },
+   "buildDifficulty": 1,
+   "strengths": "Done in days, lets drivers and programmers practice.",
+   "weaknesses": "Low points, no climb beyond PARK.",
+   "rpPotential": "None alone."
+  },
+  {
+   "id": "kitbot",
+   "name": "Kitbot-level robot",
+   "description": "Kit drivetrain with a powered roller L1 scorer and a dependable one-CORAL AUTO; PARK at the end.",
+   "capabilities": [
+    "drive",
+    "station-intake",
+    "score-l1"
+   ],
+   "estPointsPerMatch": {
+    "low": 15,
+    "high": 32
+   },
+   "buildDifficulty": 1,
+   "strengths": "Very reliable; helps the AUTO RP and the L1 count for CORAL RP.",
+   "weaknesses": "L1 is only 2 points.",
+   "rpPotential": "Can supply most of the 7 L1 CORAL; no RP fully alone."
+  },
+  {
+   "id": "l1-climb",
+   "name": "Trough and climb specialist",
+   "description": "Fast L1 cycles, can clear ALGAE, and a deep CAGE climb.",
+   "capabilities": [
+    "drive",
+    "station-intake",
+    "score-l1",
+    "clear-algae",
+    "deep"
+   ],
+   "estPointsPerMatch": {
+    "low": 30,
+    "high": 50
+   },
+   "buildDifficulty": 3,
+   "strengths": "Deep climb is 12 and makes the BARGE RP nearly automatic with 2 parks.",
+   "weaknesses": "Low CORAL value.",
+   "rpPotential": "Most of BARGE RP (needs 4 more points from partners)."
+  },
+  {
+   "id": "coral-climb",
+   "name": "Coral cycler (L1 to L4) with deep climb",
+   "description": "Elevator or arm placing on all levels from the station, clears ALGAE, deep climb.",
+   "capabilities": [
+    "drive",
+    "station-intake",
+    "score-l1",
+    "score-l23",
+    "score-l4",
+    "clear-algae",
+    "deep",
+    "multi-auto"
+   ],
+   "estPointsPerMatch": {
+    "low": 55,
+    "high": 100
+   },
+   "buildDifficulty": 4,
+   "strengths": "Where most points and two RPs are.",
+   "weaknesses": "Needs height, speed and precision; no NET scoring.",
+   "rpPotential": "Big share of CORAL RP and BARGE RP."
+  },
+  {
+   "id": "algae",
+   "name": "ALGAE specialist with shallow climb",
+   "description": "Removes ALGAE from the REEF, scores NET or PROCESSOR, shallow climb.",
+   "capabilities": [
+    "drive",
+    "algae-handle",
+    "clear-algae",
+    "processor",
+    "net",
+    "shallow"
+   ],
+   "estPointsPerMatch": {
+    "low": 25,
+    "high": 55
+   },
+   "buildDifficulty": 4,
+   "strengths": "Opens branches for partners and earns Coopertition.",
+   "weaknesses": "Few balls exist (18); PROCESSOR feeds the opponent.",
+   "rpPotential": "Helps Coopertition and CORAL RP indirectly."
+  },
+  {
+   "id": "everything",
+   "name": "Do-everything robot",
+   "description": "Ground intakes for both pieces, all CORAL levels, NET and PROCESSOR, deep climb, multi-CORAL AUTO.",
+   "capabilities": [
+    "drive",
+    "station-intake",
+    "ground-coral",
+    "score-l1",
+    "score-l23",
+    "score-l4",
+    "clear-algae",
+    "algae-handle",
+    "processor",
+    "net",
+    "deep",
+    "multi-auto"
+   ],
+   "estPointsPerMatch": {
+    "low": 90,
+    "high": 150
+   },
+   "buildDifficulty": 5,
+   "strengths": "Can fill any role.",
+   "weaknesses": "Weight, time and reliability risk.",
+   "rpPotential": "AUTO (with partners leaving), CORAL and BARGE contributions."
+  }
+ ],
+ "cycleModel": [
+  {
+   "scoringId": "coral-l4-teleop",
+   "travelFeetPerCycle": 28,
+   "cycleSeconds": {
+    "elite": 6,
+    "good": 9,
+    "basic": 15
+   },
+   "piecesPerCycle": {
+    "elite": 1,
+    "good": 1,
+    "basic": 1
+   },
+   "successRate": {
+    "elite": 0.9,
+    "good": 0.75,
+    "basic": 0.5
+   },
+   "assumptions": "Station to REEF and back, about 14 ft each way. Swerve about 14 ft/s top, about 11 average. 1 to 1.5 s acquire, 1 to 1.5 s score, plus lineup and elevator time."
+  },
+  {
+   "scoringId": "coral-l1-teleop",
+   "travelFeetPerCycle": 28,
+   "cycleSeconds": {
+    "elite": 5,
+    "good": 8,
+    "basic": 12
+   },
+   "piecesPerCycle": {
+    "elite": 1,
+    "good": 1,
+    "basic": 1
+   },
+   "successRate": {
+    "elite": 0.95,
+    "good": 0.85,
+    "basic": 0.7
+   },
+   "assumptions": "Same path; L1 needs less lineup and no lift."
+  },
+  {
+   "scoringId": "algae-net",
+   "travelFeetPerCycle": 35,
+   "cycleSeconds": {
+    "elite": 8,
+    "good": 12,
+    "basic": 18
+   },
+   "piecesPerCycle": {
+    "elite": 1,
+    "good": 1,
+    "basic": 1
+   },
+   "successRate": {
+    "elite": 0.85,
+    "good": 0.65,
+    "basic": 0.4
+   },
+   "assumptions": "REEF or floor to mid field NET; limited to the 18 ALGAE in play."
+  },
+  {
+   "scoringId": "algae-processor",
+   "travelFeetPerCycle": 30,
+   "cycleSeconds": {
+    "elite": 7,
+    "good": 10,
+    "basic": 15
+   },
+   "piecesPerCycle": {
+    "elite": 1,
+    "good": 1,
+    "basic": 1
+   },
+   "successRate": {
+    "elite": 0.95,
+    "good": 0.85,
+    "basic": 0.6
+   },
+   "assumptions": "Pick up near REEF and deliver to the guardrail opening."
+  }
+ ],
+ "similarGames": [
+  {
+   "year": 2019,
+   "game": "DESTINATION: DEEP SPACE",
+   "why": "Placing pieces at several heights on rocket-like structures, human player loading through wall stations, climbing to finish. (From memory, not from the 2025 manual.)",
+   "lessons": "Look at elevator versus arm designs and vision or driver lineup aids."
+  },
+  {
+   "year": 2023,
+   "game": "CHARGED UP",
+   "why": "Place two kinds of pieces at levels with a protected scoring area and limited extension. (From memory.)",
+   "lessons": "Fast lineup and intake-to-score handoff mattered; protected zones shaped defense."
+  },
+  {
+   "year": 2018,
+   "game": "POWER UP",
+   "why": "Elevator-height placing and a climbing endgame. (From memory.)",
+   "lessons": "A simple reliable placer and climber can be very competitive."
+  },
+  {
+   "year": 2011,
+   "game": "LOGO MOTION",
+   "why": "Hanging tubes on pegs at multiple heights. (From memory.)",
+   "lessons": "Precise placement onto pegs rewards good alignment and wrists."
+  }
+ ],
+ "simulate": [
+  {
+   "what": "Cycle time and points by CORAL level",
+   "why": "Decides whether L4 is worth its build cost",
+   "how": "Spreadsheet or match simulator with 3 robots",
+   "inputs": [
+    "Point values Table 6-2",
+    "12 branches per level",
+    "REEF 144 in from wall",
+    "135 s TELEOP"
+   ]
+  },
+  {
+   "what": "Reach geometry for L1 to L4 from a 42 in start",
+   "why": "Chooses elevator, arm or both inside 18 in extension",
+   "how": "2D side view CAD or sketcher",
+   "inputs": [
+    "L2 31.875 in",
+    "L3 47.625 in",
+    "L4 72 in",
+    "insets 1.625 and 1.125 in",
+    "18 in extension",
+    "42 in height",
+    "CORAL 11.875 by 4.5 in"
+   ]
+  },
+  {
+   "what": "CORAL station receive and placement prototype",
+   "why": "The most repeated motion",
+   "how": "Plywood chute and PVC with a REEF face mock",
+   "inputs": [
+    "opening 76 by 7 in at 37.5 in",
+    "55 degree chute",
+    "CORAL weight 1.1 to 1.8 lb"
+   ]
+  },
+  {
+   "what": "Deep CAGE climb",
+   "why": "12 points and BARGE RP; the chain swings",
+   "how": "Mock cage on chain, winch torque estimate",
+   "inputs": [
+    "cage 24 by 7.375 in",
+    "bottom 3.125 in deep, 30.125 in shallow",
+    "robot 135 lb",
+    "no ANCHOR contact"
+   ]
+  },
+  {
+   "what": "RP math",
+   "why": "Which mix gets AUTO, CORAL and BARGE RP with average partners",
+   "how": "Spreadsheet of alliance mixes",
+   "inputs": [
+    "7 per level",
+    "3 levels with Coopertition",
+    "16 BARGE points"
+   ]
+  },
+  {
+   "what": "ALGAE value including opponent NET return",
+   "why": "A PROCESSOR score of 6 can give back 4",
+   "how": "Expected value with human player accuracy",
+   "inputs": [
+    "PROCESSOR 6",
+    "NET 4",
+    "18 ALGAE",
+    "Coopertition needs 2 per side"
+   ]
+  },
+  {
+   "what": "AUTO paths",
+   "why": "Multi-CORAL AUTO wins matches and tiebreakers",
+   "how": "Path planner with field CAD",
+   "inputs": [
+    "start line",
+    "AprilTag positions",
+    "15 s"
+   ]
+  }
+ ],
+ "gotchas": [
+  {
+   "rule": "G402",
+   "summary": "Touching your robot or console in AUTO is a foul AND a YELLOW CARD (feeding CORAL is the exception)."
+  },
+  {
+   "rule": "G412",
+   "summary": "Spitting or shooting CORAL outside your REEF ZONE is a MAJOR FOUL."
+  },
+  {
+   "rule": "G427",
+   "summary": "Contact with an opponent in their REEF or BARGE ZONE is on you even if they drove into you."
+  },
+  {
+   "rule": "G410",
+   "summary": "Knocking off opponent CORAL gives them the CORAL RP."
+  },
+  {
+   "rule": "G418",
+   "summary": "Just touching an opponent CAGE in TELEOP gives them the BARGE RP."
+  },
+  {
+   "rule": "G419",
+   "summary": "Using the chain or cage top to climb or steady yourself loses your CAGE points."
+  },
+  {
+   "rule": "G406",
+   "summary": "Using CORAL to knock ALGAE off the REEF is a MAJOR FOUL."
+  },
+  {
+   "rule": "G409",
+   "summary": "Bulldozing is fine but herding counts as control; 2 CORAL at once costs fouls."
+  },
+  {
+   "rule": "G421",
+   "summary": "Two robots across the field at once: fouls add every 3 seconds."
+  },
+  {
+   "rule": "G417",
+   "summary": "No grabbing or vacuuming the carpet or REEF to steady the robot."
+  },
+  {
+   "rule": "G413",
+   "summary": "Anything you hold that touches outside the field (except briefly in the CHUTE) can disable you."
+  },
+  {
+   "rule": "G303",
+   "summary": "Bumpers must overlap the starting line and the robot may hold at most 1 CORAL."
+  }
+ ],
+ "openQuestions": [
+  {
+   "question": "Is there any height limit after the match starts? None was found; only the starting height and 18 in horizontal extension.",
+   "rules": [
+    "R104",
+    "R105",
+    "G415"
+   ]
+  },
+  {
+   "question": "May a robot take ALGAE off the opponent's REEF? CORAL de-scoring is banned but no rule about their staged ALGAE was found.",
+   "rules": [
+    "G410",
+    "G411"
+   ]
+  },
+  {
+   "question": "Can a robot earn CAGE points while being carried or supported by a partner that hangs? The partner rule requires touching one of your CAGES.",
+   "rules": [
+    "6.5.2"
+   ]
+  },
+  {
+   "question": "Exactly where on the REEF are the 12 ft and 7 ft 4 in distances measured from?",
+   "rules": [
+    "5.2",
+    "5.3"
+   ]
+  },
+  {
+   "question": "Is catching or intercepting an opponent's thrown ALGAE before it reaches their NET legal? Only contact with the NET and scored ALGAE is banned.",
+   "rules": [
+    "G420"
+   ]
+  }
+ ],
+ "retrospective": {
+  "whatWon": "From memory: top alliances filled the upper REEF levels very fast, ran multi-CORAL L4 autos, added NET ALGAE late and climbed the deep CAGE quickly.",
+  "typicalEliteCycles": "From memory, rough: around 4 to 6 seconds per CORAL for the best robots.",
+  "mvpBot": "From memory: a reliable robot that scored L4 or L1 to L2 consistently, cleared ALGAE and climbed was a strong playoff pick.",
+  "kitbotEverybot": "From memory, verify before showing students: the kitbot scored CORAL in the L1 trough. The Everybot was a simple low-level CORAL and ALGAE robot with a climb.",
+  "surprises": "From memory: deep CAGE climbing was harder than it looked at first, and ground CORAL intakes became very common among top teams.",
+  "fromMemory": true
+ }
+}

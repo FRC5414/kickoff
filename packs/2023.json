@@ -1,0 +1,1061 @@
+{
+ "schema": 1,
+ "generatedAt": "2026-12-29",
+ "lite": true,
+ "worksheet": [],
+ "quiz": [],
+ "year": 2023,
+ "game": "CHARGED UP",
+ "manualVersion": "No single version printed; section footers run up to V12 (Section 9 is V11, Section 6 is V4)",
+ "sourceUrl": "https://firstfrc.blob.core.windows.net/frc2023/Manual/2023FRCGameManual.pdf",
+ "summary": "Robots carry yellow cones and purple cubes from feeding stations to a three level grid at their own end of the field. Three pieces in a row make a link worth bonus points. In auto and at the end, robots can drive onto a tipping platform called the charge station and try to balance it, alone or together. You win by placing pieces quickly and accurately and balancing.",
+ "match": {
+  "totalSeconds": 150,
+  "periods": [
+   {
+    "name": "AUTO",
+    "seconds": 15,
+    "notes": "There is a 3 second pause before TELEOP for scoring.",
+    "rules": [
+     "6.2"
+    ]
+   },
+   {
+    "name": "TELEOP",
+    "seconds": 135,
+    "notes": "The last 30 seconds are ENDGAME.",
+    "rules": [
+     "6.3"
+    ]
+   }
+  ]
+ },
+ "gamePieces": [
+  {
+   "name": "CONE",
+   "shape": "cone",
+   "dimensions": "12.8125 in tall on an 8.375 in square base",
+   "weightLb": 1.44,
+   "totalAvailable": 54,
+   "preload": "1 CONE or 1 CUBE per robot",
+   "startLocations": [
+    {
+     "where": "split between preloads, staging marks and SUBSTATION AREAS",
+     "count": 54
+    }
+   ],
+   "possessionLimit": "1 piece at a time outside your LOADING ZONE and COMMUNITY",
+   "notes": "Each alliance picks which 4 pieces go on its staging marks.",
+   "rules": [
+    "5.8.1",
+    "6.1.1",
+    "G403"
+   ]
+  },
+  {
+   "name": "CUBE",
+   "shape": "inflated cube",
+   "dimensions": "9.5 in face to face, soft rounded corners",
+   "weightLb": 0.16,
+   "totalAvailable": 44,
+   "preload": "1 CONE or 1 CUBE per robot",
+   "startLocations": [
+    {
+     "where": "split between preloads, staging marks and SUBSTATION AREAS",
+     "count": 44
+    }
+   ],
+   "possessionLimit": "1 piece at a time outside your LOADING ZONE and COMMUNITY",
+   "notes": "",
+   "rules": [
+    "5.8.2",
+    "6.1.1",
+    "G403"
+   ]
+  }
+ ],
+ "scoring": [
+  {
+   "id": "mobility-auto",
+   "action": "MOBILITY: BUMPERS completely leave the COMMUNITY",
+   "period": "auto",
+   "points": 3,
+   "per": "robot",
+   "repeatable": false,
+   "cap": 3,
+   "usesGamePiece": null,
+   "notes": "",
+   "rules": [
+    "Table 6-2"
+   ]
+  },
+  {
+   "id": "bottom-auto",
+   "action": "GAME PIECE scored on the bottom (hybrid) ROW in AUTO",
+   "period": "auto",
+   "points": 3,
+   "per": "game piece",
+   "repeatable": true,
+   "cap": 9,
+   "usesGamePiece": "CONE or CUBE",
+   "notes": "CONE or CUBE. 9 nodes per row.",
+   "rules": [
+    "Table 6-2",
+    "Table 6-1"
+   ]
+  },
+  {
+   "id": "bottom-teleop",
+   "action": "GAME PIECE scored on the bottom (hybrid) ROW in TELEOP",
+   "period": "teleop",
+   "points": 2,
+   "per": "game piece",
+   "repeatable": true,
+   "cap": 9,
+   "usesGamePiece": "CONE or CUBE",
+   "notes": "CONE or CUBE. 9 nodes per row.",
+   "rules": [
+    "Table 6-2",
+    "Table 6-1"
+   ]
+  },
+  {
+   "id": "middle-auto",
+   "action": "GAME PIECE scored on the middle ROW in AUTO",
+   "period": "auto",
+   "points": 4,
+   "per": "game piece",
+   "repeatable": true,
+   "cap": 9,
+   "usesGamePiece": "CONE or CUBE",
+   "notes": "CONES go on pipes, CUBES on shelves. 9 nodes per row.",
+   "rules": [
+    "Table 6-2",
+    "Table 6-1"
+   ]
+  },
+  {
+   "id": "middle-teleop",
+   "action": "GAME PIECE scored on the middle ROW in TELEOP",
+   "period": "teleop",
+   "points": 3,
+   "per": "game piece",
+   "repeatable": true,
+   "cap": 9,
+   "usesGamePiece": "CONE or CUBE",
+   "notes": "CONES go on pipes, CUBES on shelves. 9 nodes per row.",
+   "rules": [
+    "Table 6-2",
+    "Table 6-1"
+   ]
+  },
+  {
+   "id": "top-auto",
+   "action": "GAME PIECE scored on the top ROW in AUTO",
+   "period": "auto",
+   "points": 6,
+   "per": "game piece",
+   "repeatable": true,
+   "cap": 9,
+   "usesGamePiece": "CONE or CUBE",
+   "notes": "CONES go on pipes, CUBES on shelves. 9 nodes per row.",
+   "rules": [
+    "Table 6-2",
+    "Table 6-1"
+   ]
+  },
+  {
+   "id": "top-teleop",
+   "action": "GAME PIECE scored on the top ROW in TELEOP",
+   "period": "teleop",
+   "points": 5,
+   "per": "game piece",
+   "repeatable": true,
+   "cap": 9,
+   "usesGamePiece": "CONE or CUBE",
+   "notes": "CONES go on pipes, CUBES on shelves. 9 nodes per row.",
+   "rules": [
+    "Table 6-2",
+    "Table 6-1"
+   ]
+  },
+  {
+   "id": "link",
+   "action": "LINK: 3 adjacent nodes in a row filled",
+   "period": "any",
+   "points": 5,
+   "per": "alliance",
+   "repeatable": true,
+   "cap": 9,
+   "usesGamePiece": null,
+   "notes": "5 points each; a piece counts in only one LINK. The cap of 9 follows from 27 nodes.",
+   "rules": [
+    "Table 6-2",
+    "6.4.1"
+   ]
+  },
+  {
+   "id": "supercharge",
+   "action": "SUPERCHARGED NODE: a second piece on a node after all 27 are filled",
+   "period": "teleop",
+   "points": 3,
+   "per": "game piece",
+   "repeatable": true,
+   "cap": 27,
+   "usesGamePiece": "CONE or CUBE",
+   "notes": "",
+   "rules": [
+    "Table 6-2",
+    "6.4.1"
+   ]
+  },
+  {
+   "id": "dock-auto",
+   "action": "DOCKED but not ENGAGED on the CHARGE STATION in AUTO",
+   "period": "auto",
+   "points": 8,
+   "per": "robot",
+   "repeatable": false,
+   "cap": 1,
+   "usesGamePiece": null,
+   "notes": "Only 1 robot per alliance in AUTO.",
+   "rules": [
+    "Table 6-2",
+    "6.4.2"
+   ]
+  },
+  {
+   "id": "engage-auto",
+   "action": "DOCKED and ENGAGED (level) in AUTO",
+   "period": "auto",
+   "points": 12,
+   "per": "robot",
+   "repeatable": false,
+   "cap": 1,
+   "usesGamePiece": null,
+   "notes": "Only 1 robot per alliance in AUTO.",
+   "rules": [
+    "Table 6-2",
+    "6.4.2"
+   ]
+  },
+  {
+   "id": "dock-end",
+   "action": "DOCKED but not ENGAGED at the end",
+   "period": "endgame",
+   "points": 6,
+   "per": "robot",
+   "repeatable": false,
+   "cap": 3,
+   "usesGamePiece": null,
+   "notes": "",
+   "rules": [
+    "Table 6-2"
+   ]
+  },
+  {
+   "id": "engage-end",
+   "action": "DOCKED and ENGAGED at the end",
+   "period": "endgame",
+   "points": 10,
+   "per": "robot",
+   "repeatable": false,
+   "cap": 3,
+   "usesGamePiece": null,
+   "notes": "",
+   "rules": [
+    "Table 6-2"
+   ]
+  },
+  {
+   "id": "park",
+   "action": "PARK fully inside the COMMUNITY",
+   "period": "endgame",
+   "points": 2,
+   "per": "robot",
+   "repeatable": false,
+   "cap": 3,
+   "usesGamePiece": null,
+   "notes": "",
+   "rules": [
+    "Table 6-2"
+   ]
+  }
+ ],
+ "rankingPoints": [
+  {
+   "name": "SUSTAINABILITY BONUS",
+   "value": 1,
+   "condition": "At least 6 LINKS (5 for both alliances when both earn COOPERTITION: 3 pieces on each co-op grid)",
+   "threshold": 6,
+   "thresholdUnit": "links",
+   "notes": "Thresholds may have been raised for championship events; check team updates.",
+   "rules": [
+    "Table 6-2"
+   ]
+  },
+  {
+   "name": "ACTIVATION BONUS",
+   "value": 1,
+   "condition": "At least 26 CHARGE STATION points in AUTO and ENDGAME combined",
+   "threshold": 26,
+   "thresholdUnit": "charge station points",
+   "notes": "",
+   "rules": [
+    "Table 6-2"
+   ]
+  },
+  {
+   "name": "Win",
+   "value": 2,
+   "condition": "More match points than the opponent",
+   "threshold": null,
+   "thresholdUnit": "match",
+   "notes": "",
+   "rules": [
+    "Table 6-2"
+   ]
+  },
+  {
+   "name": "Tie",
+   "value": 1,
+   "condition": "Same match points as the opponent",
+   "threshold": null,
+   "thresholdUnit": "match",
+   "notes": "",
+   "rules": [
+    "Table 6-2"
+   ]
+  }
+ ],
+ "tiebreakers": [
+  "Ranking Score",
+  "Average match points not including fouls",
+  "Average CHARGE STATION points",
+  "Average AUTO points",
+  "Random"
+ ],
+ "playoffNotes": "No ranking points; playoffs are a double elimination bracket.",
+ "penalties": {
+  "types": [
+   {
+    "name": "FOUL",
+    "points": 5,
+    "notes": "credited to opponent, Table 6-3"
+   },
+   {
+    "name": "TECH FOUL",
+    "points": 12,
+    "notes": "credited to opponent, Table 6-3"
+   }
+  ],
+  "common": [
+   {
+    "rule": "G403",
+    "summary": "Controlling more than 1 piece outside your LOADING ZONE and COMMUNITY",
+    "penalty": "FOUL per extra piece, YELLOW CARD if egregious"
+   },
+   {
+    "rule": "G404",
+    "summary": "Launching a game piece while no part of the robot is in your own COMMUNITY",
+    "penalty": "TECH FOUL per piece"
+   },
+   {
+    "rule": "G107",
+    "summary": "Extending more than 48 in past the FRAME PERIMETER",
+    "penalty": "FOUL, TECH FOUL if it scores"
+   },
+   {
+    "rule": "G202",
+    "summary": "PIN longer than 5 seconds",
+    "penalty": "FOUL, escalates"
+   },
+   {
+    "rule": "G205",
+    "summary": "Damaging contact inside an opponent frame",
+    "penalty": "TECH FOUL and YELLOW CARD, RED CARD if they cannot drive"
+   }
+  ],
+  "zoneBased": [
+   {
+    "rule": "G108",
+    "summary": "No extension while BUMPERS are in the opponent LOADING ZONE or COMMUNITY",
+    "penalty": "FOUL, TECH FOUL if repeated"
+   },
+   {
+    "rule": "G207",
+    "summary": "If you are in the opponent LOADING ZONE or COMMUNITY you may not contact their robots",
+    "penalty": "FOUL"
+   },
+   {
+    "rule": "G209",
+    "summary": "No contact with a robot on its CHARGE STATION during ENDGAME",
+    "penalty": "opponent robots on the station are counted as ENGAGED"
+   },
+   {
+    "rule": "G304",
+    "summary": "Do not move or stop the opponent CHARGE STATION",
+    "penalty": "FOUL; in ENDGAME their robots are also counted as ENGAGED"
+   }
+  ],
+  "humanPlayer": [
+   {
+    "rule": "H504",
+    "summary": "Pieces enter only through PORTALS, only in TELEOP",
+    "penalty": "FOUL per piece"
+   }
+  ],
+  "yellowCard": [
+   "Egregious behavior",
+   "Deliberate tipping or entangling (G206)"
+  ],
+  "redCard": [
+   "Second YELLOW CARD",
+   "Jamming the CHARGE STATION (G306)",
+   "Interfering with scoring sensors (G305)"
+  ],
+  "cardEffects": "A second yellow card in the same tournament phase becomes a red card.",
+  "disqualification": [
+   "RED CARD",
+   "No drive team present"
+  ],
+  "replay": "ARENA FAULTS and playoff ties as described in the tournament section."
+ },
+ "robotRules": {
+  "weightLb": 125,
+  "perimeterIn": 120,
+  "startHeightIn": 54,
+  "maxHeightIn": 78,
+  "extensionIn": 48,
+  "extensionNotes": "Up to 48 in past the frame over one side at a time (G107, G109, R105). No extension in the opponent LOADING ZONE or COMMUNITY (G108). Max height 6 ft 6 in (G106).",
+  "bumpers": "Required at corners, entirely between the floor and 7.5 in, red or blue with team numbers (R401 to R407).",
+  "motors": "No limit on count for legal motors; the list is in R501",
+  "other": [
+   {
+    "rule": "R103",
+    "summary": "125 lb excludes BUMPERS and battery."
+   },
+   {
+    "rule": "R101",
+    "summary": "Fixed FRAME PERIMETER."
+   },
+   {
+    "rule": "G109",
+    "summary": "Extend in only one direction at a time."
+   }
+  ],
+  "rules": [
+   "R101",
+   "R103",
+   "R104",
+   "R105",
+   "G106",
+   "G107",
+   "G109"
+  ]
+ },
+ "field": {
+  "lengthIn": 651.25,
+  "widthIn": 315.5,
+  "zones": [
+   {
+    "name": "COMMUNITY",
+    "description": "Alliance end area holding the GRIDS and CHARGE STATION",
+    "restrictions": "Only place you may launch pieces; opponents may not extend here",
+    "rules": [
+     "5.2",
+     "G404",
+     "G108"
+    ]
+   },
+   {
+    "name": "LOADING ZONE",
+    "description": "Area by the DOUBLE SUBSTATION at the opponent end of the field",
+    "restrictions": "Protected for its owner; you may carry 2 pieces here",
+    "rules": [
+     "5.2",
+     "G207",
+     "G403"
+    ]
+   },
+   {
+    "name": "SUBSTATION AREA",
+    "description": "Human player area with the pieces",
+    "restrictions": "Pieces enter the field through PORTALS",
+    "rules": [
+     "5.2",
+     "H504"
+    ]
+   }
+  ],
+  "elements": [
+   {
+    "name": "GRID",
+    "description": "Three grids per alliance, 27 nodes: hybrid floor nodes, cube shelves and cone pipes",
+    "keyDimensions": [
+     {
+      "what": "middle ROW cone node top height",
+      "valueIn": 34,
+      "rules": [
+       "5.5"
+      ]
+     },
+     {
+      "what": "top ROW cone node top height",
+      "valueIn": 46,
+      "rules": [
+       "5.5"
+      ]
+     },
+     {
+      "what": "middle ROW cube shelf wall top height",
+      "valueIn": 23.5,
+      "rules": [
+       "5.5"
+      ]
+     },
+     {
+      "what": "top ROW cube shelf wall top height",
+      "valueIn": 35.5,
+      "rules": [
+       "5.5"
+      ]
+     },
+     {
+      "what": "middle cone node distance behind grid front face",
+      "valueIn": 22.75,
+      "rules": [
+       "5.5"
+      ]
+     },
+     {
+      "what": "top cone node distance behind grid front face",
+      "valueIn": 39.75,
+      "rules": [
+       "5.5"
+      ]
+     },
+     {
+      "what": "cube shelf width",
+      "valueIn": 18.25,
+      "rules": [
+       "5.5"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "CHARGE STATION",
+    "description": "Tipping platform, 8 ft wide and 4 ft deep, plus or minus 15 degrees; LEVEL within about 2.5 degrees",
+    "keyDimensions": [
+     {
+      "what": "top height when level",
+      "valueIn": 9.125,
+      "rules": [
+       "5.4"
+      ]
+     },
+     {
+      "what": "ramp length",
+      "valueIn": 15.125,
+      "rules": [
+       "5.4"
+      ]
+     },
+     {
+      "what": "center distance from grid tape line",
+      "valueIn": 98.625,
+      "rules": [
+       "5.4"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "DOUBLE SUBSTATION",
+    "description": "Human player station with grate openings and sliding shelves",
+    "keyDimensions": [
+     {
+      "what": "shelf top height",
+      "valueIn": 37.375,
+      "rules": [
+       "5.6"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "SINGLE SUBSTATION",
+    "description": "Chute on the side guardrail",
+    "keyDimensions": [
+     {
+      "what": "chute opening bottom height",
+      "valueIn": 27.125,
+      "rules": [
+       "5.6"
+      ]
+     },
+     {
+      "what": "chute opening height",
+      "valueIn": 18,
+      "rules": [
+       "5.6"
+      ]
+     },
+     {
+      "what": "chute opening width",
+      "valueIn": 22.75,
+      "rules": [
+       "5.6"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "BARRIER",
+    "description": "Low wall between a COMMUNITY and the opposing LOADING ZONE",
+    "keyDimensions": [
+     {
+      "what": "wall height",
+      "valueIn": 12.25,
+      "rules": [
+       "5.3"
+      ]
+     }
+    ]
+   }
+  ],
+  "aprilTags": "8 tags, 16h5 family, IDs 1 to 8, 8 in square, on the grids and double substations (5.9.2). Retroreflective tape also marks cone nodes (5.9.1).",
+  "discrepancies": [
+   "Section 5.4 gives the level CHARGE STATION height as 9 1/8 in but prints the metric value as about 41 cm, which is about 16 in. The pack uses 9.125 in; check the drawings.",
+   "Profile x positions assume the grid front face is about 54.25 in from the alliance wall (56.25 in assembly depth less the 2 in tape). This is an estimate."
+  ],
+  "profile": [
+   {
+    "kind": "target",
+    "label": "top cone node",
+    "rules": [
+     "5.5"
+    ],
+    "x": 13.7,
+    "y": 44,
+    "w": 1.7,
+    "h": 2
+   },
+   {
+    "kind": "target",
+    "label": "middle cone node",
+    "rules": [
+     "5.5"
+    ],
+    "x": 30.7,
+    "y": 32,
+    "w": 1.7,
+    "h": 2
+   },
+   {
+    "kind": "line",
+    "label": "top cube shelf",
+    "rules": [
+     "5.5"
+    ],
+    "x1": 5.4,
+    "y1": 32.5,
+    "x2": 22.4,
+    "y2": 32.5
+   },
+   {
+    "kind": "line",
+    "label": "middle cube shelf",
+    "rules": [
+     "5.5"
+    ],
+    "x1": 22.4,
+    "y1": 20.5,
+    "x2": 39.4,
+    "y2": 20.5
+   },
+   {
+    "kind": "rect",
+    "label": "CHARGE STATION (level)",
+    "rules": [
+     "5.4"
+    ],
+    "x": 130.9,
+    "y": 0,
+    "w": 48,
+    "h": 9.125
+   }
+  ]
+ },
+ "capabilities": [
+  {
+   "id": "swerve",
+   "name": "Agile drive that can strafe to line up on nodes",
+   "subsystem": "drivetrain",
+   "enables": [
+    "mobility-auto"
+   ],
+   "difficulty": 3,
+   "notes": "Lining up sideways is most of the placing time."
+  },
+  {
+   "id": "balance",
+   "name": "Drive onto the CHARGE STATION and hold it level (auto balance in AUTO)",
+   "subsystem": "endgame",
+   "enables": [
+    "dock-auto",
+    "engage-auto",
+    "dock-end",
+    "engage-end",
+    "park"
+   ],
+   "difficulty": 2,
+   "notes": "Huge points for almost no hardware: a gyro and code."
+  },
+  {
+   "id": "low-score",
+   "name": "Push or spit pieces into the hybrid row",
+   "subsystem": "scoring",
+   "enables": [
+    "bottom-auto",
+    "bottom-teleop",
+    "link"
+   ],
+   "difficulty": 1,
+   "notes": "Any intake can do it."
+  },
+  {
+   "id": "cube-mid-high",
+   "name": "Shoot or place CUBES on the shelves",
+   "subsystem": "scoring",
+   "enables": [
+    "middle-auto",
+    "middle-teleop",
+    "top-auto",
+    "top-teleop",
+    "link"
+   ],
+   "difficulty": 2,
+   "notes": "Cubes are light and forgiving."
+  },
+  {
+   "id": "cone-place",
+   "name": "Place CONES on pipes with an arm or elevator",
+   "subsystem": "scoring",
+   "enables": [
+    "middle-auto",
+    "middle-teleop",
+    "top-auto",
+    "top-teleop",
+    "link"
+   ],
+   "difficulty": 4,
+   "notes": "Needs up to about 40 in of reach to the top node and precise alignment."
+  },
+  {
+   "id": "ground-intake",
+   "name": "Ground intake for cubes and cones",
+   "subsystem": "intake",
+   "enables": [
+    "bottom-teleop",
+    "bottom-auto",
+    "supercharge"
+   ],
+   "difficulty": 3,
+   "notes": "Tipped cones are the hard case. Enables two piece autos."
+  },
+  {
+   "id": "sub-intake",
+   "name": "Take pieces from the substation shelf or chute",
+   "subsystem": "intake",
+   "enables": [
+    "middle-teleop",
+    "top-teleop"
+   ],
+   "difficulty": 2,
+   "notes": "Most teleop pieces come from the human player."
+  }
+ ],
+ "archetypes": [
+  {
+   "id": "kitbot",
+   "name": "Kitbot pusher and balancer",
+   "description": "Kit drive, pushes pieces into the hybrid row, drives onto the station.",
+   "capabilities": [
+    "low-score",
+    "balance"
+   ],
+   "estPointsPerMatch": {
+    "low": 10,
+    "high": 28
+   },
+   "buildDifficulty": 1,
+   "strengths": "Cheap and can contribute to ACTIVATION.",
+   "weaknesses": "Low row only.",
+   "rpPotential": "Helps ACTIVATION."
+  },
+  {
+   "id": "mvr",
+   "name": "Minimum viable robot",
+   "description": "Leaves the community, holds one piece, scores low, auto balances.",
+   "capabilities": [
+    "balance",
+    "low-score",
+    "ground-intake"
+   ],
+   "estPointsPerMatch": {
+    "low": 18,
+    "high": 35
+   },
+   "buildDifficulty": 2,
+   "strengths": "Auto balance alone is 12 points.",
+   "weaknesses": "Cannot fill upper rows.",
+   "rpPotential": "Helps ACTIVATION and LINKS."
+  },
+  {
+   "id": "cube-bot",
+   "name": "Cube specialist",
+   "description": "Fast cube intake and shooter or placer for all three rows, balances.",
+   "capabilities": [
+    "swerve",
+    "balance",
+    "low-score",
+    "cube-mid-high",
+    "ground-intake"
+   ],
+   "estPointsPerMatch": {
+    "low": 30,
+    "high": 50
+   },
+   "buildDifficulty": 3,
+   "strengths": "Simple and quick; only 6 upper cube nodes but high value.",
+   "weaknesses": "Cannot use cone nodes above the floor.",
+   "rpPotential": "Helps both."
+  },
+  {
+   "id": "arm-bot",
+   "name": "Arm or elevator placer",
+   "description": "Places cones and cubes on any row from the substation, balances.",
+   "capabilities": [
+    "swerve",
+    "balance",
+    "low-score",
+    "cube-mid-high",
+    "cone-place",
+    "sub-intake"
+   ],
+   "estPointsPerMatch": {
+    "low": 40,
+    "high": 65
+   },
+   "buildDifficulty": 4,
+   "strengths": "Uses every node.",
+   "weaknesses": "Arm speed and accuracy are hard; tipping risk.",
+   "rpPotential": "Strong on LINKS."
+  },
+  {
+   "id": "everything",
+   "name": "Do everything",
+   "description": "Swerve, ground and substation intake, multi piece auto, auto balance.",
+   "capabilities": [
+    "swerve",
+    "balance",
+    "low-score",
+    "cube-mid-high",
+    "cone-place",
+    "ground-intake",
+    "sub-intake"
+   ],
+   "estPointsPerMatch": {
+    "low": 60,
+    "high": 95
+   },
+   "buildDifficulty": 5,
+   "strengths": "Controls the match.",
+   "weaknesses": "Large engineering effort.",
+   "rpPotential": "Can push both bonuses."
+  }
+ ],
+ "cycleModel": [
+  {
+   "scoringId": "top-teleop",
+   "travelFeetPerCycle": 90,
+   "cycleSeconds": {
+    "elite": 11,
+    "good": 15,
+    "basic": 25
+   },
+   "piecesPerCycle": {
+    "elite": 1,
+    "good": 1,
+    "basic": 1
+   },
+   "successRate": {
+    "elite": 0.92,
+    "good": 0.8,
+    "basic": 0.55
+   },
+   "assumptions": "Cross field from the loading zone to the grid, one piece at a time, about 110 s of cycling."
+  },
+  {
+   "scoringId": "middle-teleop",
+   "travelFeetPerCycle": 90,
+   "cycleSeconds": {
+    "elite": 10,
+    "good": 14,
+    "basic": 22
+   },
+   "piecesPerCycle": {
+    "elite": 1,
+    "good": 1,
+    "basic": 1
+   },
+   "successRate": {
+    "elite": 0.94,
+    "good": 0.82,
+    "basic": 0.6
+   },
+   "assumptions": "Same path, shorter arm motion."
+  },
+  {
+   "scoringId": "bottom-teleop",
+   "travelFeetPerCycle": 90,
+   "cycleSeconds": {
+    "elite": 8,
+    "good": 11,
+    "basic": 18
+   },
+   "piecesPerCycle": {
+    "elite": 1,
+    "good": 1,
+    "basic": 1
+   },
+   "successRate": {
+    "elite": 0.98,
+    "good": 0.92,
+    "basic": 0.8
+   },
+   "assumptions": "No precise placement needed."
+  },
+  {
+   "scoringId": "engage-end",
+   "travelFeetPerCycle": 15,
+   "cycleSeconds": {
+    "elite": 5,
+    "good": 8,
+    "basic": 15
+   },
+   "piecesPerCycle": {
+    "elite": 1,
+    "good": 1,
+    "basic": 1
+   },
+   "successRate": {
+    "elite": 0.95,
+    "good": 0.85,
+    "basic": 0.6
+   },
+   "assumptions": "One time balance; partners must fit on the same station."
+  }
+ ],
+ "similarGames": [
+  {
+   "year": 2019,
+   "game": "DESTINATION: DEEP SPACE",
+   "why": "Place pieces of two shapes at several heights from a loading station.",
+   "lessons": "Precise placement and fast alignment beat raw speed; defense slows placers."
+  },
+  {
+   "year": 2025,
+   "game": "REEFSCAPE",
+   "why": "Place pieces on a multi level structure with cooperation and an endgame climb.",
+   "lessons": "Each level needs its own reach; accurate auto alignment matters."
+  },
+  {
+   "year": 2018,
+   "game": "POWER UP",
+   "why": "Carry box pieces and place at different heights with an elevator.",
+   "lessons": "A simple fast low scorer can be very useful."
+  }
+ ],
+ "simulate": [
+  {
+   "what": "Arm and elevator reach to every node",
+   "why": "Decides the whole superstructure",
+   "how": "2D side view linkage sketch",
+   "inputs": [
+    "cone node tops 34 and 46 in",
+    "node setback 22.75 and 39.75 in",
+    "48 in extension limit"
+   ]
+  },
+  {
+   "what": "Center of mass on the tilted station",
+   "why": "Tall arms tip and balancing code needs tuning",
+   "how": "CAD mass properties and a practice station",
+   "inputs": [
+    "9.125 in height",
+    "15 degree tilt",
+    "125 lb limit"
+   ]
+  },
+  {
+   "what": "Link and ranking point math",
+   "why": "Shows how many pieces the alliance needs",
+   "how": "Spreadsheet",
+   "inputs": [
+    "6 links or 5 with co-op",
+    "26 charge station points"
+   ]
+  },
+  {
+   "what": "Intake prototype for cones in any orientation",
+   "why": "Hardest mechanism problem",
+   "how": "Roller prototypes",
+   "inputs": [
+    "8.375 in base",
+    "12.8 in tall",
+    "1.44 lb"
+   ]
+  }
+ ],
+ "gotchas": [
+  {
+   "rule": "G403",
+   "summary": "Only one piece outside your COMMUNITY and LOADING ZONE."
+  },
+  {
+   "rule": "G404",
+   "summary": "No launching from outside your own COMMUNITY."
+  },
+  {
+   "rule": "G109",
+   "summary": "Extension only over one side at a time."
+  },
+  {
+   "rule": "G209",
+   "summary": "Do not touch opponents on their station in ENDGAME."
+  },
+  {
+   "rule": "6.4",
+   "summary": "AUTO points are removed if that piece is knocked off its node in TELEOP."
+  }
+ ],
+ "openQuestions": [
+  {
+   "question": "The level CHARGE STATION height prints as 9 1/8 in but about 41 cm. Which is right?",
+   "rules": [
+    "5.4"
+   ]
+  }
+ ],
+ "retrospective": {
+  "whatWon": "Championship winners were alliances of fast swerve robots with elevator or arm placers that scored cones and cubes on the upper rows, with two or three piece autos and reliable balancing. I am fairly sure 1323 MadTown Robotics was on the winning alliance.",
+  "typicalEliteCycles": "About 8 to 10 upper row pieces per match for the best robots; late season alliances filled the whole grid and supercharged.",
+  "mvpBot": "A robot with a good auto balance that could feed or place cubes and push pieces low was very valuable at district events.",
+  "kitbotEverybot": "The kit of parts was the AM14U drivetrain. The Robonauts Everybot was a simple pivoting arm with a roller claw that could score cones and cubes in the lower and middle rows and balance. From memory, verify details.",
+  "surprises": "Auto balancing was worth a lot; cube shooting from a distance became popular; defense in the field between communities was common.",
+  "fromMemory": true
+ }
+}

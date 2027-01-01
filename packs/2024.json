@@ -1,0 +1,1040 @@
+{
+ "schema": 1,
+ "generatedAt": "2026-12-29",
+ "lite": true,
+ "worksheet": [],
+ "quiz": [],
+ "year": 2024,
+ "game": "CRESCENDO",
+ "manualVersion": "No single version printed; section footers run up to V13 (Section 7 is V13, Section 6 is V10)",
+ "sourceUrl": "https://firstfrc.blob.core.windows.net/frc2024/Manual/2024GameManual.pdf",
+ "summary": "Robots pick up orange foam rings called NOTES and shoot them into a high goal called the SPEAKER or drop them into a wall slot called the AMP. Two AMP notes let the human player switch on a 10 second bonus that makes SPEAKER notes worth much more. At the end robots hang from chains on the STAGE, and two robots on one chain earn extra. A robot may hold only one note, so quick pickup and reliable shooting win.",
+ "match": {
+  "totalSeconds": 150,
+  "periods": [
+   {
+    "name": "AUTO",
+    "seconds": 15,
+    "notes": "3 second delay before TELEOP for scoring.",
+    "rules": [
+     "6.4"
+    ]
+   },
+   {
+    "name": "TELEOP",
+    "seconds": 135,
+    "notes": "Coopertition window is the first 45 seconds; HIGH NOTES only in the last 20 seconds (G430).",
+    "rules": [
+     "6.4",
+     "6.5.5"
+    ]
+   }
+  ]
+ },
+ "gamePieces": [
+  {
+   "name": "NOTE",
+   "shape": "torus (ring)",
+   "dimensions": "14 in outside diameter, 10 in inside, 2 in thick",
+   "weightLb": 0.52,
+   "totalAvailable": 107,
+   "preload": "1 per robot",
+   "startLocations": [
+    {
+     "where": "SOURCE AREAS (45 each)",
+     "count": 90
+    },
+    {
+     "where": "WING SPIKE MARKS (3 per wing)",
+     "count": 6
+    },
+    {
+     "where": "CENTER LINE SPIKE MARKS",
+     "count": 5
+    },
+    {
+     "where": "robot preloads, otherwise in the SOURCE AREA",
+     "count": 6
+    }
+   ],
+   "possessionLimit": "1 NOTE at a time",
+   "notes": "Orange foam.",
+   "rules": [
+    "5.7",
+    "6.3.4",
+    "G403",
+    "G409"
+   ]
+  },
+  {
+   "name": "HIGH NOTE",
+   "shape": "torus (ring)",
+   "dimensions": "same as a NOTE with 3 white tape bands",
+   "weightLb": 0.52,
+   "totalAvailable": 6,
+   "preload": "none",
+   "startLocations": [
+    {
+     "where": "on top of each AMP (3 each)",
+     "count": 6
+    }
+   ],
+   "possessionLimit": "human players only",
+   "notes": "Thrown by the human player onto a MICROPHONE. Robots may not score them.",
+   "rules": [
+    "5.7",
+    "6.5.4",
+    "G408",
+    "G430"
+   ]
+  }
+ ],
+ "scoring": [
+  {
+   "id": "leave-auto",
+   "action": "LEAVE: BUMPERS completely clear the ROBOT STARTING ZONE",
+   "period": "auto",
+   "points": 2,
+   "per": "robot",
+   "repeatable": false,
+   "cap": 3,
+   "usesGamePiece": null,
+   "notes": "",
+   "rules": [
+    "Table 6-2",
+    "6.5.2"
+   ]
+  },
+  {
+   "id": "amp-auto",
+   "action": "NOTE scored in the AMP in AUTO",
+   "period": "auto",
+   "points": 2,
+   "per": "game piece",
+   "repeatable": true,
+   "cap": null,
+   "usesGamePiece": "NOTE",
+   "notes": "",
+   "rules": [
+    "Table 6-2"
+   ]
+  },
+  {
+   "id": "speaker-auto",
+   "action": "NOTE scored in the SPEAKER in AUTO",
+   "period": "auto",
+   "points": 5,
+   "per": "game piece",
+   "repeatable": true,
+   "cap": null,
+   "usesGamePiece": "NOTE",
+   "notes": "",
+   "rules": [
+    "Table 6-2"
+   ]
+  },
+  {
+   "id": "amp-teleop",
+   "action": "NOTE scored in the AMP in TELEOP",
+   "period": "teleop",
+   "points": 1,
+   "per": "game piece",
+   "repeatable": true,
+   "cap": null,
+   "usesGamePiece": "NOTE",
+   "notes": "Also charges AMPLIFICATION: 2 are needed.",
+   "rules": [
+    "Table 6-2",
+    "6.5.3"
+   ]
+  },
+  {
+   "id": "speaker-teleop",
+   "action": "NOTE in the SPEAKER, not amplified",
+   "period": "teleop",
+   "points": 2,
+   "per": "game piece",
+   "repeatable": true,
+   "cap": null,
+   "usesGamePiece": "NOTE",
+   "notes": "",
+   "rules": [
+    "Table 6-2"
+   ]
+  },
+  {
+   "id": "speaker-amplified",
+   "action": "NOTE in the SPEAKER while AMPLIFIED",
+   "period": "teleop",
+   "points": 5,
+   "per": "game piece",
+   "repeatable": true,
+   "cap": null,
+   "usesGamePiece": "NOTE",
+   "notes": "AMPLIFICATION lasts 10 seconds or 4 notes.",
+   "rules": [
+    "Table 6-2",
+    "6.5.3"
+   ]
+  },
+  {
+   "id": "park",
+   "action": "PARK in the STAGE ZONE",
+   "period": "endgame",
+   "points": 1,
+   "per": "robot",
+   "repeatable": false,
+   "cap": 3,
+   "usesGamePiece": null,
+   "notes": "",
+   "rules": [
+    "Table 6-2",
+    "6.5.2"
+   ]
+  },
+  {
+   "id": "onstage",
+   "action": "ONSTAGE on a chain, not spotlit",
+   "period": "endgame",
+   "points": 3,
+   "per": "robot",
+   "repeatable": false,
+   "cap": 3,
+   "usesGamePiece": null,
+   "notes": "",
+   "rules": [
+    "Table 6-2",
+    "6.5.2"
+   ]
+  },
+  {
+   "id": "onstage-spotlit",
+   "action": "ONSTAGE under a spotlit MICROPHONE",
+   "period": "endgame",
+   "points": 4,
+   "per": "robot",
+   "repeatable": false,
+   "cap": 3,
+   "usesGamePiece": null,
+   "notes": "Spotlight comes from the human player scoring a HIGH NOTE.",
+   "rules": [
+    "Table 6-2",
+    "6.5.4"
+   ]
+  },
+  {
+   "id": "harmony",
+   "action": "HARMONY: extra robot hanging from the same chain",
+   "period": "endgame",
+   "points": 2,
+   "per": "robot",
+   "repeatable": false,
+   "cap": 2,
+   "usesGamePiece": null,
+   "notes": "Per additional robot beyond the first on one chain.",
+   "rules": [
+    "Table 6-2",
+    "6.5.2"
+   ]
+  },
+  {
+   "id": "trap",
+   "action": "NOTE scored in a TRAP",
+   "period": "endgame",
+   "points": 5,
+   "per": "game piece",
+   "repeatable": false,
+   "cap": 3,
+   "usesGamePiece": "NOTE",
+   "notes": "Max 1 per TRAP.",
+   "rules": [
+    "Table 6-2",
+    "6.5.1"
+   ]
+  }
+ ],
+ "rankingPoints": [
+  {
+   "name": "MELODY",
+   "value": 1,
+   "condition": "At least 18 AMP and SPEAKER notes (15 with Coopertition) at regional and district events; 21 (18) at district championships; 25 (21) at FIRST Championship",
+   "threshold": 18,
+   "thresholdUnit": "notes scored",
+   "notes": "",
+   "rules": [
+    "Table 6-2"
+   ]
+  },
+  {
+   "name": "ENSEMBLE",
+   "value": 1,
+   "condition": "At least 10 STAGE points and at least 2 ONSTAGE robots",
+   "threshold": 10,
+   "thresholdUnit": "stage points",
+   "notes": "Championship events may raise requirements.",
+   "rules": [
+    "Table 6-2"
+   ]
+  },
+  {
+   "name": "Win",
+   "value": 2,
+   "condition": "More match points than the opponent",
+   "threshold": null,
+   "thresholdUnit": "match",
+   "notes": "",
+   "rules": [
+    "Table 6-2"
+   ]
+  },
+  {
+   "name": "Tie",
+   "value": 1,
+   "condition": "Same match points as the opponent",
+   "threshold": null,
+   "thresholdUnit": "match",
+   "notes": "",
+   "rules": [
+    "Table 6-2"
+   ]
+  }
+ ],
+ "tiebreakers": [
+  "Ranking Score",
+  "Average Coopertition Bonus points",
+  "Average match points not including fouls",
+  "Average LEAVE plus AUTO NOTE points",
+  "Average STAGE points",
+  "Random"
+ ],
+ "playoffNotes": "No ranking points and the Coopertition button is unused; playoffs are double elimination.",
+ "penalties": {
+  "types": [
+   {
+    "name": "FOUL",
+    "points": 2,
+    "notes": "credited to opponent, Table 6-3"
+   },
+   {
+    "name": "TECH FOUL",
+    "points": 5,
+    "notes": "credited to opponent, Table 6-3"
+   }
+  ],
+  "common": [
+   {
+    "rule": "G409",
+    "summary": "More than 1 NOTE outside the SOURCE ZONE in TELEOP",
+    "penalty": "FOUL per extra NOTE, YELLOW CARD if excessive"
+   },
+   {
+    "rule": "G414",
+    "summary": "Sending a NOTE across your opponent's WING from inside it (full court shots)",
+    "penalty": "FOUL, TECH FOUL if repeated"
+   },
+   {
+    "rule": "G413",
+    "summary": "Height over 4 ft or extension over 12 in",
+    "penalty": "FOUL, TECH FOUL if it gives a strategic benefit"
+   },
+   {
+    "rule": "G420",
+    "summary": "PIN longer than 5 seconds",
+    "penalty": "FOUL, then TECH FOUL every 5 seconds"
+   },
+   {
+    "rule": "G407",
+    "summary": "Ejecting a NOTE from the field except through SPEAKER or AMP",
+    "penalty": "TECH FOUL per NOTE"
+   }
+  ],
+  "zoneBased": [
+   {
+    "rule": "G422",
+    "summary": "No contact with an opponent whose BUMPERS touch their PODIUM, until the last 20 seconds",
+    "penalty": "TECH FOUL"
+   },
+   {
+    "rule": "G423",
+    "summary": "No contact if either robot is in the opponent SOURCE or AMP ZONE",
+    "penalty": "TECH FOUL"
+   },
+   {
+    "rule": "G424",
+    "summary": "STAGE protection for climbing robots and in the last 20 seconds",
+    "penalty": "2 TECH FOULS plus ENSEMBLE RP to the opponent"
+   },
+   {
+    "rule": "G405",
+    "summary": "In AUTO across the CENTER LINE, no contact with opponents or their staged NOTES",
+    "penalty": "TECH FOUL"
+   }
+  ],
+  "humanPlayer": [
+   {
+    "rule": "G430",
+    "summary": "HIGH NOTES only in the last 20 seconds",
+    "penalty": "FOUL"
+   },
+   {
+    "rule": "G427",
+    "summary": "Do not reach into the CHUTE",
+    "penalty": "FOUL"
+   }
+  ],
+  "yellowCard": [
+   "Egregious behavior",
+   "Deliberate tipping or entangling (G419)",
+   "Drive team touching robot or console in AUTO (G402)"
+  ],
+  "redCard": [
+   "Second YELLOW CARD",
+   "Tipping that is continuous or leaves an opponent unable to drive (G419)"
+  ],
+  "cardEffects": "A second yellow card in the same tournament phase becomes a red card.",
+  "disqualification": [
+   "RED CARD"
+  ],
+  "replay": "ARENA FAULTS as described in Section 10.2."
+ },
+ "robotRules": {
+  "weightLb": 125.5,
+  "perimeterIn": 120,
+  "startHeightIn": 48,
+  "maxHeightIn": 48,
+  "extensionIn": 12,
+  "extensionNotes": "12 in past the FRAME PERIMETER and never taller than 4 ft, anywhere and at any time (G413, R105).",
+  "bumpers": "Required on corners, between the floor and 7.5 in, red or blue with team numbers (R401 to R409).",
+  "motors": "No limit on count for legal motors; the list is in R501",
+  "other": [
+   {
+    "rule": "R103",
+    "summary": "125.5 lb excludes BUMPERS and battery."
+   },
+   {
+    "rule": "R106",
+    "summary": "No mechanism that shortens the STAGE chain."
+   }
+  ],
+  "rules": [
+   "R101",
+   "R103",
+   "R104",
+   "R105",
+   "R106",
+   "G413"
+  ]
+ },
+ "field": {
+  "lengthIn": 651.25,
+  "widthIn": 323.25,
+  "zones": [
+   {
+    "name": "WING",
+    "description": "Each alliance's end of the field",
+    "restrictions": "No full court shots from the opponent WING",
+    "rules": [
+     "5.2",
+     "G414",
+     "G404"
+    ]
+   },
+   {
+    "name": "STAGE ZONE",
+    "description": "Six sided area around the STAGE",
+    "restrictions": "Protected for climbers",
+    "rules": [
+     "5.2",
+     "G424"
+    ]
+   },
+   {
+    "name": "SOURCE ZONE",
+    "description": "Strip in front of the opponent's end where notes come in",
+    "restrictions": "No contact with opponents here",
+    "rules": [
+     "5.2",
+     "G423"
+    ]
+   },
+   {
+    "name": "AMP ZONE",
+    "description": "Strip in front of the AMP",
+    "restrictions": "No contact with opponents here",
+    "rules": [
+     "5.2",
+     "G423"
+    ]
+   },
+   {
+    "name": "ROBOT STARTING ZONE",
+    "description": "Where robots begin",
+    "restrictions": "Leave it in AUTO for 2 points",
+    "rules": [
+     "5.2",
+     "6.5.2"
+    ]
+   }
+  ],
+  "elements": [
+   {
+    "name": "SPEAKER",
+    "description": "High goal over the SUBWOOFER on the alliance wall, opening tilted 14 degrees",
+    "keyDimensions": [
+     {
+      "what": "opening lowest edge height",
+      "valueIn": 78,
+      "rules": [
+       "5.6.1"
+      ]
+     },
+     {
+      "what": "opening highest edge height",
+      "valueIn": 82.875,
+      "rules": [
+       "5.6.1"
+      ]
+     },
+     {
+      "what": "opening width",
+      "valueIn": 41.375,
+      "rules": [
+       "5.6.1"
+      ]
+     },
+     {
+      "what": "opening extends into field",
+      "valueIn": 18,
+      "rules": [
+       "5.6.1"
+      ]
+     },
+     {
+      "what": "SUBWOOFER depth from wall",
+      "valueIn": 36.125,
+      "rules": [
+       "5.6.1"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "AMP",
+    "description": "Slot in the side wall",
+    "keyDimensions": [
+     {
+      "what": "pocket bottom height",
+      "valueIn": 26,
+      "rules": [
+       "5.3"
+      ]
+     },
+     {
+      "what": "pocket height",
+      "valueIn": 18,
+      "rules": [
+       "5.3"
+      ]
+     },
+     {
+      "what": "pocket width",
+      "valueIn": 24,
+      "rules": [
+       "5.3"
+      ]
+     },
+     {
+      "what": "pocket depth",
+      "valueIn": 3.875,
+      "rules": [
+       "5.3"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "STAGE",
+    "description": "Three legged truss with chains, TRAPS and MICROPHONES",
+    "keyDimensions": [
+     {
+      "what": "chain lowest point height",
+      "valueIn": 28.25,
+      "rules": [
+       "5.5"
+      ]
+     },
+     {
+      "what": "chain attach height",
+      "valueIn": 48,
+      "rules": [
+       "5.5"
+      ]
+     },
+     {
+      "what": "core underside height",
+      "valueIn": 28.25,
+      "rules": [
+       "5.5"
+      ]
+     },
+     {
+      "what": "least clearance under core",
+      "valueIn": 27.875,
+      "rules": [
+       "5.5"
+      ]
+     },
+     {
+      "what": "TRAP opening bottom height",
+      "valueIn": 56.5,
+      "rules": [
+       "5.5"
+      ]
+     },
+     {
+      "what": "MICROPHONE top height",
+      "valueIn": 88.25,
+      "rules": [
+       "5.5"
+      ]
+     },
+     {
+      "what": "STAGE distance from alliance wall",
+      "valueIn": 121,
+      "rules": [
+       "5.5"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "SOURCE",
+    "description": "Human player chute for notes",
+    "keyDimensions": [
+     {
+      "what": "field side opening bottom height",
+      "valueIn": 36.75,
+      "rules": [
+       "5.4"
+      ]
+     },
+     {
+      "what": "field side opening height",
+      "valueIn": 6,
+      "rules": [
+       "5.4"
+      ]
+     },
+     {
+      "what": "field side opening width",
+      "valueIn": 75.25,
+      "rules": [
+       "5.4"
+      ]
+     }
+    ]
+   }
+  ],
+  "aprilTags": "16 tags, 36h11 family, 8.125 in square, on speakers, sources, amps and stage (5.8).",
+  "discrepancies": [
+   "The manual gives 10 ft 1 in from the alliance wall for the STAGE without saying which point of the structure it measures to.",
+   "SPEAKER opening is tilted 14 degrees; the profile shows it as a simple box."
+  ],
+  "profile": [
+   {
+    "kind": "target",
+    "label": "SPEAKER opening",
+    "rules": [
+     "5.6.1"
+    ],
+    "x": 0,
+    "y": 78,
+    "w": 18,
+    "h": 4.875
+   },
+   {
+    "kind": "line",
+    "label": "SUBWOOFER top",
+    "rules": [
+     "5.6.1"
+    ],
+    "x1": 0,
+    "y1": 37,
+    "x2": 36.125,
+    "y2": 8.375
+   },
+   {
+    "kind": "line",
+    "label": "chain low point",
+    "rules": [
+     "5.5"
+    ],
+    "x1": 121,
+    "y1": 28.25,
+    "x2": 151,
+    "y2": 28.25
+   }
+  ]
+ },
+ "capabilities": [
+  {
+   "id": "drive",
+   "name": "Fast swerve or tank drive",
+   "subsystem": "drivetrain",
+   "enables": [
+    "leave-auto",
+    "park"
+   ],
+   "difficulty": 1,
+   "notes": "Cycles cross a long field."
+  },
+  {
+   "id": "ground-intake",
+   "name": "Over bumper ground intake for NOTES",
+   "subsystem": "intake",
+   "enables": [
+    "speaker-auto",
+    "speaker-teleop",
+    "speaker-amplified"
+   ],
+   "difficulty": 2,
+   "notes": "The key to cycle speed and multi note autos."
+  },
+  {
+   "id": "sub-shot",
+   "name": "Shoot from against the SUBWOOFER",
+   "subsystem": "scoring",
+   "enables": [
+    "speaker-auto",
+    "speaker-teleop",
+    "speaker-amplified"
+   ],
+   "difficulty": 2,
+   "notes": "One fixed angle."
+  },
+  {
+   "id": "range-shot",
+   "name": "Variable angle shooting from range",
+   "subsystem": "scoring",
+   "enables": [
+    "speaker-auto",
+    "speaker-teleop",
+    "speaker-amplified"
+   ],
+   "difficulty": 4,
+   "notes": "Pivot plus vision; shorter cycles from the podium and beyond."
+  },
+  {
+   "id": "amp-score",
+   "name": "Place or drop into the AMP",
+   "subsystem": "scoring",
+   "enables": [
+    "amp-auto",
+    "amp-teleop"
+   ],
+   "difficulty": 2,
+   "notes": "Needed to amplify; the slot is only 26 in up."
+  },
+  {
+   "id": "climb",
+   "name": "Hang from a chain",
+   "subsystem": "endgame",
+   "enables": [
+    "onstage",
+    "onstage-spotlit",
+    "harmony"
+   ],
+   "difficulty": 2,
+   "notes": "The chain is low and easy to hook."
+  },
+  {
+   "id": "trap-score",
+   "name": "Score a NOTE in the TRAP while climbing",
+   "subsystem": "endgame",
+   "enables": [
+    "trap"
+   ],
+   "difficulty": 5,
+   "notes": "5 points for a very hard mechanism."
+  },
+  {
+   "id": "under-stage",
+   "name": "Stay short enough to drive under the STAGE",
+   "subsystem": "structure",
+   "enables": [],
+   "difficulty": 3,
+   "notes": "Under about 27 in cuts across the field."
+  }
+ ],
+ "archetypes": [
+  {
+   "id": "kitbot",
+   "name": "Kitbot shooter",
+   "description": "Kit drive with two shooter wheels, loads from the SOURCE, shoots at the SUBWOOFER, can amp.",
+   "capabilities": [
+    "drive",
+    "sub-shot",
+    "amp-score"
+   ],
+   "estPointsPerMatch": {
+    "low": 10,
+    "high": 28
+   },
+   "buildDifficulty": 1,
+   "strengths": "Very fast to build and consistent.",
+   "weaknesses": "No floor pickup.",
+   "rpPotential": "Helps MELODY."
+  },
+  {
+   "id": "mvr",
+   "name": "Minimum viable robot",
+   "description": "Ground intake, close shot, two note auto, park.",
+   "capabilities": [
+    "drive",
+    "ground-intake",
+    "sub-shot"
+   ],
+   "estPointsPerMatch": {
+    "low": 18,
+    "high": 35
+   },
+   "buildDifficulty": 2,
+   "strengths": "Uses floor notes and has real autos.",
+   "weaknesses": "Close range only.",
+   "rpPotential": "Strong MELODY help."
+  },
+  {
+   "id": "amp-climb",
+   "name": "Amp specialist plus climber",
+   "description": "Ground intake, amp scoring, simple climb.",
+   "capabilities": [
+    "drive",
+    "ground-intake",
+    "amp-score",
+    "climb"
+   ],
+   "estPointsPerMatch": {
+    "low": 16,
+    "high": 32
+   },
+   "buildDifficulty": 2,
+   "strengths": "Charges amplification and helps ENSEMBLE.",
+   "weaknesses": "Low points by itself.",
+   "rpPotential": "Helps both RPs."
+  },
+  {
+   "id": "shooter-climb",
+   "name": "Pivot shooter with climb",
+   "description": "Low robot, intake, variable angle shot, amp, climb.",
+   "capabilities": [
+    "drive",
+    "ground-intake",
+    "range-shot",
+    "amp-score",
+    "climb",
+    "under-stage"
+   ],
+   "estPointsPerMatch": {
+    "low": 45,
+    "high": 75
+   },
+   "buildDifficulty": 4,
+   "strengths": "Fast cycles and multi note auto.",
+   "weaknesses": "Tuning effort.",
+   "rpPotential": "Carries MELODY; half of ENSEMBLE."
+  },
+  {
+   "id": "everything",
+   "name": "Do everything",
+   "description": "Adds TRAP scoring and harmony to the shooter.",
+   "capabilities": [
+    "drive",
+    "ground-intake",
+    "range-shot",
+    "amp-score",
+    "climb",
+    "trap-score",
+    "under-stage"
+   ],
+   "estPointsPerMatch": {
+    "low": 55,
+    "high": 90
+   },
+   "buildDifficulty": 5,
+   "strengths": "Every point source.",
+   "weaknesses": "TRAP adds weight and time for little gain.",
+   "rpPotential": "Both RPs with a partner."
+  }
+ ],
+ "cycleModel": [
+  {
+   "scoringId": "speaker-teleop",
+   "travelFeetPerCycle": 50,
+   "cycleSeconds": {
+    "elite": 5,
+    "good": 8,
+    "basic": 13
+   },
+   "piecesPerCycle": {
+    "elite": 1,
+    "good": 1,
+    "basic": 1
+   },
+   "successRate": {
+    "elite": 0.92,
+    "good": 0.8,
+    "basic": 0.55
+   },
+   "assumptions": "One note at a time; about 115 s of scoring before the climb."
+  },
+  {
+   "scoringId": "speaker-amplified",
+   "travelFeetPerCycle": 50,
+   "cycleSeconds": {
+    "elite": 3,
+    "good": 4,
+    "basic": 6
+   },
+   "piecesPerCycle": {
+    "elite": 1,
+    "good": 1,
+    "basic": 1
+   },
+   "successRate": {
+    "elite": 0.92,
+    "good": 0.8,
+    "basic": 0.55
+   },
+   "assumptions": "Notes staged close to the speaker; at most 4 per 10 second window, and the robot holds only 1."
+  },
+  {
+   "scoringId": "amp-teleop",
+   "travelFeetPerCycle": 45,
+   "cycleSeconds": {
+    "elite": 6,
+    "good": 9,
+    "basic": 13
+   },
+   "piecesPerCycle": {
+    "elite": 1,
+    "good": 1,
+    "basic": 1
+   },
+   "successRate": {
+    "elite": 0.95,
+    "good": 0.85,
+    "basic": 0.65
+   },
+   "assumptions": "Two notes per amplification."
+  },
+  {
+   "scoringId": "onstage",
+   "travelFeetPerCycle": 15,
+   "cycleSeconds": {
+    "elite": 5,
+    "good": 10,
+    "basic": 18
+   },
+   "piecesPerCycle": {
+    "elite": 1,
+    "good": 1,
+    "basic": 1
+   },
+   "successRate": {
+    "elite": 0.95,
+    "good": 0.85,
+    "basic": 0.65
+   },
+   "assumptions": "One climb at the end."
+  }
+ ],
+ "similarGames": [
+  {
+   "year": 2022,
+   "game": "RAPID REACT",
+   "why": "Shoot floor pieces into a goal with limited carry, then climb.",
+   "lessons": "Intake and indexer reliability and protected shooting spots."
+  },
+  {
+   "year": 2020,
+   "game": "INFINITE RECHARGE",
+   "why": "Vision aimed shooting with a low trench that rewarded short robots.",
+   "lessons": "Robot height changes cycle paths."
+  },
+  {
+   "year": 2013,
+   "game": "ULTIMATE ASCENT",
+   "why": "Flat discs picked up or fed by humans, shot into goals, then a climb.",
+   "lessons": "Accurate shooting from a few fixed spots goes a long way."
+  }
+ ],
+ "simulate": [
+  {
+   "what": "Shooter angle and speed against distance",
+   "why": "Sets whether a pivot is needed",
+   "how": "Flywheel prototype plus trajectory math",
+   "inputs": [
+    "78 to 82.9 in opening",
+    "14 degree tilt",
+    "10 and 14 in NOTE size"
+   ]
+  },
+  {
+   "what": "Robot height under the STAGE against climber reach",
+   "why": "Short robots cycle faster but limit the climber",
+   "how": "CAD side view",
+   "inputs": [
+    "27.875 in clearance",
+    "28.25 to 48 in chain"
+   ]
+  },
+  {
+   "what": "Amplify or just shoot",
+   "why": "Amp notes are worth little unless used well",
+   "how": "Spreadsheet",
+   "inputs": [
+    "1 pt amp, 2 pt speaker, 5 pt amplified",
+    "4 note or 10 s window"
+   ]
+  },
+  {
+   "what": "Intake to shooter handoff",
+   "why": "The most failure prone path",
+   "how": "Prototype with polycarbonate and compliant wheels",
+   "inputs": [
+    "2 in thick foam ring"
+   ]
+  }
+ ],
+ "gotchas": [
+  {
+   "rule": "G409",
+   "summary": "Only one NOTE, and you may not leave your SOURCE ZONE with two."
+  },
+  {
+   "rule": "G414",
+   "summary": "No shooting across the field from the opponent WING."
+  },
+  {
+   "rule": "G424",
+   "summary": "Stage protection violations hand the opponent the ENSEMBLE RP."
+  },
+  {
+   "rule": "G413",
+   "summary": "4 ft height limit applies all match, climbing included."
+  },
+  {
+   "rule": "G408",
+   "summary": "Robots may not touch HIGH NOTE scoring."
+  }
+ ],
+ "openQuestions": [],
+ "retrospective": {
+  "whatWon": "The championship alliance was led by 1690 Orbit with fast, accurate shooters and quick pickup (from memory). Winning robots were low, had ground intakes, shot from range, fed or passed notes, and climbed reliably.",
+  "typicalEliteCycles": "About 4 to 6 seconds per close cycle; strong alliances scored well over 30 notes per match late in the season.",
+  "mvpBot": "A short robot with an over bumper intake, a fixed or simple pivot shooter, a solid multi note auto and a basic climb.",
+  "kitbotEverybot": "The official KitBot added a simple two roller shooter and launcher that loaded from the SOURCE and could shoot into the SPEAKER or drop into the AMP. The Robonauts Everybot used a pivoting over bumper roller arm that scored in the AMP and could climb. From memory, verify details.",
+  "surprises": "TRAP was rarely worth it; passing notes across the field to partners became a major strategy, within the G414 limit; defense mattered.",
+  "fromMemory": true
+ }
+}

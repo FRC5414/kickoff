@@ -1,0 +1,305 @@
+{
+ "source": "FRC 5414 Pearadox Kickoff Rules Guide worksheet",
+ "sections": [
+  {
+   "id": "field",
+   "title": "Field",
+   "questions": [
+    {
+     "id": "field-1",
+     "q": "Are the field dimensions consistent? Check the game manual, team drawings, and field drawings. Note any place where two sources disagree or a rounded number hides the real one."
+    },
+    {
+     "id": "field-2",
+     "q": "Are there additional important features, like AprilTags? Where are they?"
+    },
+    {
+     "id": "field-3",
+     "q": "Are any areas of the field off-limits? Is it only at certain times?"
+    }
+   ]
+  },
+  {
+   "id": "pieces",
+   "title": "Game pieces",
+   "questions": [
+    {
+     "id": "pieces-1",
+     "q": "List the game pieces. What are the dimensions and weight of each?"
+    },
+    {
+     "id": "pieces-2",
+     "q": "What kind and how many game pieces can be pre-loaded in a robot before the start of the match?"
+    },
+    {
+     "id": "pieces-3",
+     "q": "How many game pieces are on the field at the beginning of the match? How many are available total? Where are the rest at the beginning of the match?"
+    },
+    {
+     "id": "pieces-4",
+     "q": "Are there any restrictions on the number of game pieces that can be possessed at once?"
+    },
+    {
+     "id": "pieces-5",
+     "q": "Is there a limited number of times game pieces can be scored (like 2018 power cubes)?"
+    },
+    {
+     "id": "pieces-6",
+     "q": "What does possession (control) mean according to the definition in the rules?"
+    },
+    {
+     "id": "pieces-7",
+     "q": "Are there limitations on what you can do with a game piece depending on where you are (for example, you can only launch from certain zones)?"
+    }
+   ]
+  },
+  {
+   "id": "points",
+   "title": "How to get points",
+   "questions": [
+    {
+     "id": "points-1",
+     "q": "List every way to score points and their point values. Do all of them involve game pieces? Are they repeatable? Are there diminishing returns? Do not dismiss any scoring method."
+    },
+    {
+     "id": "points-2",
+     "q": "Where on the field is each kind of game piece acquired? Can game pieces be stolen from opponents?"
+    },
+    {
+     "id": "points-3",
+     "q": "Are game pieces returned to the game after being scored? If so, where? Which alliance has control of them? Can they be entered back into the field? Do they have to be?"
+    },
+    {
+     "id": "points-4",
+     "q": "Where on the field is each kind of game piece scored? Are there multiple locations or ways to score game pieces?"
+    },
+    {
+     "id": "points-5",
+     "q": "Are there any restrictions on where or how game pieces can be scored?"
+    },
+    {
+     "id": "points-6",
+     "q": "Are there any point bonuses or multipliers?"
+    },
+    {
+     "id": "points-7",
+     "q": "Are there any points that can only be obtained during specific timeframes in a match?"
+    },
+    {
+     "id": "points-8",
+     "q": "Are there ways to assist in group points, or assist another robot to get points (2012 bridge balance, 2019 ramps, 2018 lifters)?"
+    }
+   ]
+  },
+  {
+   "id": "robot",
+   "title": "Robot",
+   "questions": [
+    {
+     "id": "robot-1",
+     "q": "Is there a timeframe or time limit associated with robot extension?"
+    },
+    {
+     "id": "robot-2",
+     "q": "Is robot extension allowed anywhere, or only in certain areas or at certain times?"
+    }
+   ]
+  },
+  {
+   "id": "penalties",
+   "title": "How to get penalties",
+   "questions": [
+    {
+     "id": "penalties-1",
+     "q": "How many types of penalties (foul, tech foul, and so on) are there in the game, and what is each worth?"
+    },
+    {
+     "id": "penalties-2",
+     "q": "Do any of the penalties relate to zones on the field? For a penalty to happen, which zones do which robots need to be in?"
+    },
+    {
+     "id": "penalties-3",
+     "q": "What are ways a human player can get penalties? Can they interact with a robot directly? Are there rules about throwing game pieces? What areas are they confined to?"
+    },
+    {
+     "id": "penalties-4",
+     "q": "What might be common penalties (pinning longer than X seconds, contact in a protected zone, extending past a limit, and so on)?"
+    },
+    {
+     "id": "penalties-5",
+     "q": "What actions get red cards?"
+    },
+    {
+     "id": "penalties-6",
+     "q": "What actions get yellow cards?"
+    },
+    {
+     "id": "penalties-7",
+     "q": "What do red and yellow cards do?"
+    },
+    {
+     "id": "penalties-8",
+     "q": "Do cards reset? When?"
+    },
+    {
+     "id": "penalties-9",
+     "q": "Is it possible for the human player to score?"
+    },
+    {
+     "id": "penalties-10",
+     "q": "Who are the members of the drive team? What roles do they have?"
+    },
+    {
+     "id": "penalties-11",
+     "q": "What causes a match to be replayed? If your robot does not turn on, is not there, or tips over, is the match replayed?"
+    },
+    {
+     "id": "penalties-12",
+     "q": "What can cause a disqualification (DQ)?"
+    },
+    {
+     "id": "penalties-13",
+     "q": "Are any special safety items called out (transportation configuration, where humans can walk on the field, and so on)?"
+    }
+   ]
+  },
+  {
+   "id": "construction",
+   "title": "Robot construction",
+   "questions": [
+    {
+     "id": "construction-1",
+     "q": "What are the bumper height rules?"
+    },
+    {
+     "id": "construction-2",
+     "q": "How far must bumpers extend from each corner, and what coverage is required?"
+    },
+    {
+     "id": "construction-3",
+     "q": "What is the maximum robot weight? Do different weights or configurations allow different dimensions?"
+    },
+    {
+     "id": "construction-4",
+     "q": "What are the possible dimensions for a robot in starting configuration?"
+    },
+    {
+     "id": "construction-5",
+     "q": "What are the possible dimensions of a robot during teleop, or the limits on extension?"
+    },
+    {
+     "id": "construction-6",
+     "q": "Are there limits on what types of parts or components can be used for certain parts of the robot (like a minibot in 2013)?"
+    },
+    {
+     "id": "construction-7",
+     "q": "Are there motor limitations, either total motors allowed or total of a particular type?"
+    }
+   ]
+  },
+  {
+   "id": "auto",
+   "title": "Strategy: auto",
+   "questions": [
+    {
+     "id": "auto-1",
+     "q": "Where do robots start on the field? What limitations exist (elements the robot must touch, boundaries that cannot be crossed)?"
+    },
+    {
+     "id": "auto-2",
+     "q": "How can points be scored in auto?"
+    },
+    {
+     "id": "auto-3",
+     "q": "What are the benefits of scoring in auto versus teleop?"
+    },
+    {
+     "id": "auto-4",
+     "q": "What is the max score in auto (reasonable or not)?"
+    },
+    {
+     "id": "auto-5",
+     "q": "How might multiple robots work together in auto?"
+    },
+    {
+     "id": "auto-6",
+     "q": "Can human players participate in auto?"
+    }
+   ]
+  },
+  {
+   "id": "teleop",
+   "title": "Strategy: teleop",
+   "questions": [
+    {
+     "id": "teleop-1",
+     "q": "Should each robot work independently to score points, or are there benefits to working together?"
+    },
+    {
+     "id": "teleop-2",
+     "q": "Is there a maximum score for a single robot?"
+    },
+    {
+     "id": "teleop-3",
+     "q": "What might be a reasonable maximum score for a single robot? Analyze the time to travel to a game piece, acquire it, travel to a scoring location, score it, and the percent success anticipated."
+    },
+    {
+     "id": "teleop-4",
+     "q": "What might be a maximum score for an alliance?"
+    },
+    {
+     "id": "teleop-5",
+     "q": "How much of the field do you typically have to cross to score game pieces?"
+    },
+    {
+     "id": "teleop-6",
+     "q": "Is there any benefit to the order of scoring?"
+    },
+    {
+     "id": "teleop-7",
+     "q": "What is driver visibility like?"
+    },
+    {
+     "id": "teleop-8",
+     "q": "Where are possible choke points on the field? Are there walls or game elements that can be used to protect or stabilize yourself while scoring?"
+    }
+   ]
+  },
+  {
+   "id": "endgame",
+   "title": "Strategy: endgame",
+   "questions": [
+    {
+     "id": "endgame-1",
+     "q": "Are there any additional ways to score in the endgame?"
+    },
+    {
+     "id": "endgame-2",
+     "q": "Are there any additional penalties in the endgame?"
+    }
+   ]
+  },
+  {
+   "id": "tournament",
+   "title": "Strategy: tournament",
+   "questions": [
+    {
+     "id": "tournament-1",
+     "q": "How do you rank highly? Are there ranking points, and how do you get them?"
+    },
+    {
+     "id": "tournament-2",
+     "q": "What are the ranking tiebreakers?"
+    },
+    {
+     "id": "tournament-3",
+     "q": "Are there any ways a robot can prevent another robot from scoring points?"
+    },
+    {
+     "id": "tournament-4",
+     "q": "How can you least depend on alliance members for ranking points?"
+    }
+   ]
+  }
+ ]
+}

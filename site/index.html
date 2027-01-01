@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Pearadox Kickoff Hub</title>
+<meta name="description" content="Study helper for FRC kickoff weekend: game summary, rules worksheet, manual search, score calculator, robot planner and quiz.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><h1>Kickoff Hub</h1><span>Pearadox 5414</span><a class="btn ghost sketch" href="/sketcher/">Sketcher</a></div>
+  <label class="pick">Game <select id="year"></select></label>
+  <button id="datamenu" type="button" class="btn ghost">My saved work</button>
+</header>
+<nav class="tabs" id="tabs" aria-label="Sections"></nav>
+<main id="main"><p class="muted">Loading game packs...</p></main>
+<aside class="drawer" id="drawer" hidden aria-label="Rule text">
+  <div class="drawer-head"><h2 id="drawer-title"></h2><button type="button" class="btn ghost" data-close>Close</button></div>
+  <div class="drawer-body" id="drawer-body"></div>
+</aside>
+<div class="modal" id="modal" hidden><div class="modal-box" role="dialog" aria-modal="true"><div class="drawer-head"><h2 id="modal-title"></h2><button type="button" class="btn ghost" data-close-modal>Close</button></div><div id="modal-body"></div></div></div>
+<footer>Made by FRC 5414 Pearadox. Answer keys and estimates can be wrong. Check the rule.</footer>
+<div class="toast" id="toast" role="status" hidden></div>
+<div id="printout"></div>
+<script src="app.js"></script>
+</body>
+</html>

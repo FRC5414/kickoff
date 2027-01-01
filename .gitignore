@@ -1,0 +1,4 @@
+__pycache__/
+# Manuals and working text stay out of the repo.
+*.pdf
+work/

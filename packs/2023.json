@@ -632,6 +632,20 @@
   ],
   "profile": [
    {
+    "kind": "rect",
+    "label": "GRID front (5 in dividers, bumper stops here; face position inferred)",
+    "rules": [
+     "5.5",
+     "Figure 5-16"
+    ],
+    "x": 0,
+    "y": 0,
+    "w": 54.3,
+    "h": 5,
+    "approx": true,
+    "group": "GRID"
+   },
+   {
     "kind": "target",
     "label": "top cone node",
     "rules": [
@@ -640,7 +654,10 @@
     "x": 13.7,
     "y": 44,
     "w": 1.7,
-    "h": 2
+    "h": 2,
+    "use": "place",
+    "standoffIn": 39.75,
+    "group": "GRID"
    },
    {
     "kind": "target",
@@ -651,7 +668,10 @@
     "x": 30.7,
     "y": 32,
     "w": 1.7,
-    "h": 2
+    "h": 2,
+    "use": "place",
+    "standoffIn": 22.75,
+    "group": "GRID"
    },
    {
     "kind": "line",
@@ -659,10 +679,14 @@
     "rules": [
      "5.5"
     ],
-    "x1": 5.4,
+    "x1": 5.6,
     "y1": 32.5,
-    "x2": 22.4,
-    "y2": 32.5
+    "x2": 22.6,
+    "y2": 32.5,
+    "use": "place",
+    "standoffIn": 40.1,
+    "acrossIn": 18.25,
+    "group": "GRID"
    },
    {
     "kind": "line",
@@ -670,10 +694,14 @@
     "rules": [
      "5.5"
     ],
-    "x1": 22.4,
+    "x1": 23,
     "y1": 20.5,
-    "x2": 39.4,
-    "y2": 20.5
+    "x2": 40,
+    "y2": 20.5,
+    "use": "place",
+    "standoffIn": 22.75,
+    "acrossIn": 18.25,
+    "group": "GRID"
    },
    {
     "kind": "rect",
@@ -684,7 +712,24 @@
     "x": 130.9,
     "y": 0,
     "w": 48,
-    "h": 9.125
+    "h": 9.125,
+    "use": "climb",
+    "group": "CHARGE STATION"
+   },
+   {
+    "kind": "target",
+    "label": "DOUBLE SUBSTATION shelf (far end of field, slid out position assumed)",
+    "rules": [
+     "5.6.2"
+    ],
+    "x": 637.25,
+    "y": 36.4,
+    "w": 13,
+    "h": 2,
+    "approx": true,
+    "acrossIn": 14,
+    "use": "load",
+    "group": "SUBSTATION"
    }
   ]
  },

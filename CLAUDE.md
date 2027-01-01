@@ -17,8 +17,11 @@ the layout.
 - No third-party requests, cookies or analytics. The security policy in `vercel.json` is
   `default-src 'self'`, so no inline `<script>`, `<style>` or `style="..."` attributes.
   Set styles from script through `element.style` instead.
-- `site/packs/`, `site/sketcher.*` and `site/worksheet.json` are generated. Edit `packs/`,
+- `site/packs/`, `site/sketcher.*`, `site/model.js` and `site/worksheet.json` are generated. Edit `packs/`,
   `sketcher-src/` or `kit/`, then run `kit/sync_packs.py` or `sketcher-src/build.py`.
+- The Hub's "Shots and reach" tab is `site/shots.js` (page) and `site/mechmath.js` (pure math, tests in
+  `sketcher-src/mech.test.js`). Both are written by hand. It reuses `sketcher-src/model.js` through
+  `site/model.js`.
 - The Hub loads its game list from `site/packs/index.json`. Adding a game must not need a code change.
 - **Every link is relative and every page sits at the top of `site/`.** The site runs at a domain root
   and under `/kickoff/` on GitHub Pages, so a link that starts with `/` breaks one of them.

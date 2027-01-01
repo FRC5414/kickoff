@@ -86,6 +86,29 @@ def main():
             v = need(c, k, dict, w)
             if v and set(v) != {"elite", "good", "basic"}:
                 errs.append(f"{w}.{k} needs elite, good, basic")
+    for i, s in enumerate(p["field"].get("profile") or []):
+        w = f"field.profile[{i}]"
+        if not isinstance(s, dict):
+            errs.append(f"{w}: expected an object")
+            continue
+        if "open" in s and s["open"] not in ("top", "side"):
+            errs.append(f"{w}.open must be top|side")
+        if "use" in s and s["use"] not in ("launch", "place", "climb", "load"):
+            errs.append(f"{w}.use must be launch|place|climb|load")
+        if "group" in s and (not isinstance(s["group"], str) or not s["group"].strip() or len(s["group"]) > 30):
+            errs.append(f"{w}.group must be a short string")
+        if "rim" in s:
+            r = s["rim"]
+            if not isinstance(r, dict) or any(isinstance(r.get(k), bool) or not isinstance(r.get(k), (int, float)) for k in ("x1", "y1", "x2", "y2")):
+                errs.append(f"{w}.rim needs numbers x1, y1, x2, y2")
+        if "rimLabels" in s and not (isinstance(s["rimLabels"], list) and len(s["rimLabels"]) == 2 and all(isinstance(x, str) for x in s["rimLabels"])):
+            errs.append(f"{w}.rimLabels must be two strings")
+        for k in ("acrossIn", "standoffIn"):
+            if k in s and (isinstance(s[k], bool) or not isinstance(s[k], (int, float))):
+                errs.append(f"{w}.{k} must be a number (leave the field out when unknown)")
+        a = s.get("acrossIn")
+        if isinstance(a, (int, float)) and a <= 0:
+            errs.append(f"{w}.acrossIn must be more than 0")
     rr = p["robotRules"]
     for k in ("weightLb", "perimeterIn", "startHeightIn", "maxHeightIn", "extensionIn"):
         if k not in rr:

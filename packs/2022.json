@@ -526,9 +526,13 @@
      "5.3.1"
     ],
     "x": 300,
-    "y": 104,
+    "y": 102,
     "w": 48,
-    "h": 2
+    "h": 2,
+    "open": "top",
+    "acrossIn": 48,
+    "use": "launch",
+    "group": "HUB"
    },
    {
     "kind": "target",
@@ -536,10 +540,14 @@
     "rules": [
      "5.3.1"
     ],
-    "x": 294,
-    "y": 41,
-    "w": 60,
-    "h": 2
+    "x": 293.9,
+    "y": 39,
+    "w": 60.125,
+    "h": 2,
+    "open": "top",
+    "acrossIn": 60.125,
+    "use": "launch",
+    "group": "HUB"
    },
    {
     "kind": "circle",
@@ -549,7 +557,9 @@
     ],
     "x": 39,
     "y": 90.2,
-    "r": 0.83
+    "r": 0.83,
+    "use": "climb",
+    "group": "HANGAR"
    },
    {
     "kind": "circle",
@@ -559,7 +569,9 @@
     ],
     "x": 63,
     "y": 74.8,
-    "r": 0.83
+    "r": 0.83,
+    "use": "climb",
+    "group": "HANGAR"
    },
    {
     "kind": "circle",
@@ -569,7 +581,9 @@
     ],
     "x": 87,
     "y": 59.4,
-    "r": 0.83
+    "r": 0.83,
+    "use": "climb",
+    "group": "HANGAR"
    }
   ]
  },

@@ -356,6 +356,10 @@ function cleanShape(s, i = 0, own) {
   if (o.r !== undefined) o.r = Math.max(0.1, Math.abs(o.r));
   if (s.solid === false) o.solid = false; if (s.own || own) o.own = true;
   if (['top', 'side'].includes(s.open)) o.open = s.open;
+  if (['launch', 'place', 'climb', 'load'].includes(s.use)) o.use = s.use;
+  if (s.rim && ['x1', 'y1', 'x2', 'y2'].every(n => num(s.rim[n], null) !== null)) o.rim = { x1: num(s.rim.x1), y1: num(s.rim.y1), x2: num(s.rim.x2), y2: num(s.rim.y2) };
+  if (Array.isArray(s.rimLabels) && s.rimLabels.length === 2) o.rimLabels = s.rimLabels.map(v => text(v, 30));
+  for (const n of ['acrossIn', 'standoffIn']) if (num(s[n], null) !== null) o[n] = num(s[n]);
   for (const n of ['ty', 'tw']) if (num(s[n], null) !== null) o[n] = num(s[n]);
   return o;
 }

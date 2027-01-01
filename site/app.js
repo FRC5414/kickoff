@@ -3,7 +3,7 @@
 // listed in packs/index.json. Adding a game needs no change here.
 // Everything a visitor types is kept in this browser's localStorage only.
 
-const TABS = [["overview", "Overview"], ["worksheet", "Worksheet"], ["rules", "Rules"], ["score", "Score calculator"],
+const TABS = [["overview", "Overview"], ["worksheet", "Worksheet"], ["rules", "Rules"], ["score", "Score calculator"], ["shots", "Shots and reach"],
   ["robots", "Robots"], ["past", "Past games"], ["quiz", "Quiz"]];
 
 const BUILDS = [
@@ -25,7 +25,7 @@ let INDEX = [], PACK = null, KEY = null, WORKSHEET = null;
 const packCache = {}, rulesCache = {};
 
 // ---------- saved state (this browser only) ----------
-const blank = () => ({ v: 1, updatedAt: 0, key: null, calc: {}, robots: {}, work: {}, quiz: {} });
+const blank = () => ({ v: 1, updatedAt: 0, key: null, calc: {}, robots: {}, work: {}, quiz: {}, shots: {} });
 // Older saved files can hold fields this site no longer has. Drop them.
 function tidy(data) {
   const s = Object.assign(blank(), data);
@@ -89,7 +89,7 @@ function render() {
   renderTabs();
   document.body.classList.remove("printing");
   if (!PACK) return;
-  ({ overview: vOverview, worksheet: vWorksheet, rules: vRules, score: vScore, robots: vRobots, past: vPast, quiz: vQuiz })[tab()]();
+  ({ overview: vOverview, worksheet: vWorksheet, rules: vRules, score: vScore, shots: vShots, robots: vRobots, past: vPast, quiz: vQuiz })[tab()]();
 }
 
 // ---------- small pieces ----------
@@ -561,7 +561,7 @@ function quizPortal() {
 
 // ---------- export and import of saved work ----------
 function dataMenu() {
-  modal("My saved work", `<p>Your calculator, robot plan, typed answers and quiz progress are saved only in this browser on this device. Save a file to move them or to keep a backup.</p>
+  modal("My saved work", `<p>Your calculator, shot and elevator numbers, robot plan, typed answers and quiz progress are saved only in this browser on this device. Save a file to move them or to keep a backup.</p>
     <p class="row"><button type="button" class="btn" data-act="export">Save as a file</button><button type="button" class="btn ghost" data-act="export-copy">Copy as text</button></p>
     <h4>Bring work back in</h4><p class="small muted">This replaces what is saved here.</p>
     <p><input type="file" id="importfile" accept=".json,application/json" aria-label="Choose a saved work file"></p>

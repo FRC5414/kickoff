@@ -83,7 +83,11 @@ No em dashes anywhere in any string.
     "discrepancies": ["places where the manual, figures, or drawings disagree or round; empty list if none found"],
     // Side-view shapes for the sketcher, origin at carpet level, x along field length from an alliance wall.
     // Only include shapes whose dimensions you can cite. kinds: rect {x,y,w,h}, circle {x,y,r}, line {x1,y1,x2,y2}, target {x,y,w,h}
-    "profile": [ { "kind": "rect", "label": "HUB body", "x": 158, "y": 0, "w": 47, "h": 72, "approx": false, "rules": ["5.4"] } ]
+    // Optional on any shape, used by the "Shots and reach" tab (see "Profile target fields" below):
+    // "open": "top" | "side", "acrossIn": number, "standoffIn": number, "use": "launch" | "place" | "climb" | "load",
+    // "group": "HUB" (the field element this shape is part of), "rim": {x1,y1,x2,y2} for a tilted opening
+    "profile": [ { "kind": "rect", "label": "HUB front wall", "x": 158.6, "y": 0, "w": 2.65, "h": 72, "approx": true, "rules": ["5.4"] },
+                 { "kind": "target", "label": "HUB opening", "x": 161.25, "y": 71, "w": 41.7, "h": 1, "open": "top", "acrossIn": 41.7, "use": "launch", "rules": ["5.4"] } ]
   },
 
   // One entry per worksheet question id in kit/worksheet.json. Answer the question as asked, in plain language,
@@ -138,6 +142,29 @@ No em dashes anywhere in any string.
   }
 }
 ```
+
+## Profile target fields
+
+All seven are optional. Leave a field out when the manual does not support it (do not write null or a guess).
+
+| Field | Value | Meaning |
+|-------|-------|---------|
+| `open` | `"top"` or `"side"` | For a target a piece is launched or dropped into. `top`: the piece falls in through the top edge of the box. `side`: it flies in through a vertical face. |
+| `acrossIn` | number | Width of the opening across the field (into the page of the side view), for left and right aim tolerance. |
+| `standoffIn` | number | For a target where a piece is placed: horizontal distance from the outside of the robot's bumper, at the closest position it can physically and legally reach, to the target point. Positive: the mechanism reaches that far forward past the bumper. Negative: the point is back on the robot's side of the face the bumper touches. |
+| `use` | `"launch"`, `"place"`, `"climb"` or `"load"` | What a robot does at this shape. |
+| `rim` | `{ "x1", "y1", "x2", "y2" }` | For an opening that is neither level nor upright, such as a hood: the two edges of the opening in the side view. A piece scores by passing between them. When present it replaces `open` for judging shots; the box is still used for drawing. |
+| `rimLabels` | two short strings | Names for the two rim edges, in the same order, used in miss messages. |
+| `group` | string | The field element this shape belongs to, in the manual's capitals, for example `"HUB"`. Every shape of one element carries the same group. A side view cannot tell where a shape sits across the field, so a shot at a target is only blocked by solid shapes in the target's own group. When left out, the first capitalised word in the label is used. |
+
+- A launch target drawn as a box: `x`, `y` is the lower left corner. For `top` the opening is the top edge
+  (height `y + h`) from `x` to `x + w`. For `side` the opening is the vertical span from `y` to `y + h` at the
+  face the piece arrives at. So a rim 72 in high is a box whose top is 72, not one that starts at 72.
+- Solid shapes (`rect`, `circle`, `line`) block shots, so never draw one across an opening. A goal where a piece
+  passes through a front opening and then reaches a second opening behind it is solid rects around the front
+  opening plus a `side` target for the back opening.
+- The height a robot has to reach is read as: the top of a `place` box, the middle of a `load` box, the center
+  of a circle, the higher end of a line.
 
 Rules search text lives in a separate file, `packs/<year>.rules.json`, produced by `kit/extract_rules.py`
 (deterministic, no model): `[ { "id": "G407", "title": "", "section": "7.4", "page": 61, "text": "" } ]`.

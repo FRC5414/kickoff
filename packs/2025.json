@@ -1008,7 +1008,8 @@
     "y2": 78.75,
     "rules": [
      "5.6.1"
-    ]
+    ],
+    "group": "FIELD"
    },
    {
     "kind": "rect",
@@ -1019,40 +1020,66 @@
     "h": 18,
     "rules": [
      "5.3"
-    ]
+    ],
+    "group": "REEF"
+   },
+   {
+    "kind": "target",
+    "label": "L1 trough front edge",
+    "rules": [
+     "5.3",
+     "Figure 5-7"
+    ],
+    "x": 144,
+    "y": 16,
+    "w": 2,
+    "h": 2,
+    "approx": true,
+    "use": "place",
+    "standoffIn": 0,
+    "group": "REEF"
    },
    {
     "kind": "target",
     "label": "L2 branch top",
-    "x": 145.6,
+    "x": 144.6,
     "y": 29.9,
     "w": 2,
     "h": 2,
     "rules": [
      "5.3"
-    ]
+    ],
+    "use": "place",
+    "standoffIn": 1.625,
+    "group": "REEF"
    },
    {
     "kind": "target",
     "label": "L3 branch top",
-    "x": 145.6,
+    "x": 144.6,
     "y": 45.6,
     "w": 2,
     "h": 2,
     "rules": [
      "5.3"
-    ]
+    ],
+    "use": "place",
+    "standoffIn": 1.625,
+    "group": "REEF"
    },
    {
     "kind": "target",
     "label": "L4 branch top",
-    "x": 145.1,
+    "x": 144.1,
     "y": 70,
     "w": 2,
     "h": 2,
     "rules": [
      "5.3"
-    ]
+    ],
+    "use": "place",
+    "standoffIn": 1.125,
+    "group": "REEF"
    },
    {
     "kind": "line",
@@ -1063,29 +1090,38 @@
     "y2": 1,
     "rules": [
      "5.2"
-    ]
+    ],
+    "group": "FIELD"
    },
    {
-    "kind": "rect",
-    "label": "BARGE truss",
-    "x": 323.4,
-    "y": 62,
-    "w": 44,
-    "h": 39,
+    "kind": "line",
+    "label": "BARGE truss (62 in above carpet)",
     "rules": [
      "5.4"
-    ]
+    ],
+    "x1": 323.4,
+    "y1": 62,
+    "x2": 367.4,
+    "y2": 62,
+    "approx": true,
+    "group": "BARGE"
    },
    {
     "kind": "target",
-    "label": "NET (4 ft wide, low point 76 in)",
-    "x": 321.4,
+    "label": "NET opening (low point 76 in, rim assumed at 101 in BARGE height)",
+    "x": 323.4,
     "y": 76,
-    "w": 48,
+    "w": 44,
     "h": 25,
     "rules": [
+     "5.4",
      "5.4.2"
-    ]
+    ],
+    "approx": true,
+    "open": "top",
+    "acrossIn": 144,
+    "use": "launch",
+    "group": "BARGE"
    },
    {
     "kind": "rect",
@@ -1096,7 +1132,9 @@
     "h": 24,
     "rules": [
      "5.4.1"
-    ]
+    ],
+    "use": "climb",
+    "group": "CAGE"
    },
    {
     "kind": "rect",
@@ -1107,7 +1145,9 @@
     "h": 24,
     "rules": [
      "5.4.1"
-    ]
+    ],
+    "use": "climb",
+    "group": "CAGE"
    },
    {
     "kind": "target",
@@ -1118,7 +1158,11 @@
     "h": 7,
     "rules": [
      "5.6.2"
-    ]
+    ],
+    "open": "side",
+    "acrossIn": 76,
+    "use": "load",
+    "group": "CORAL STATION"
    }
   ]
  },

@@ -30,6 +30,13 @@ so they can check it. A wrong answer stated confidently is worse than "not state
    sum to the field length, element widths to the field width. Record disagreements, sums that do not
    close, and rounded values in `field.discrepancies`. Only put shapes in `field.profile` whose size you can
    cite; when the size is cited but the position along the field is inferred, set `approx: true`.
+   For every scoring target, loading opening and every bar or rung a robot grabs, set `use`, and fill `open`
+   and `acrossIn` (openings) or `standoffIn` (placing targets) wherever the manual or field drawings give the
+   numbers. List the main scoring target first (the one robots use for most of the match), before
+   secondary goals and anything used only in the endgame. For an opening that is tilted, give `rim`.
+   Give every shape a `group`: the name of the field element it is part of, the same string on
+   every shape of that element (the walls of a goal and its opening share one). See "Profile target
+   fields" in `kit/SCHEMA.md`. Leave a field out rather than guess.
 5. Answer every worksheet question. Keep answers short and plain. If the manual does not say, write
    "Not stated in the manual" and set confidence low. For judgment questions (strategy sections), reason
    from the scoring table and field layout, say it is an estimate, and show the arithmetic.

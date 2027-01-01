@@ -827,28 +827,49 @@
   "profile": [
    {
     "kind": "rect",
-    "label": "HUB body",
-    "x": 158.6,
-    "y": 0,
-    "w": 47,
-    "h": 72,
+    "label": "HUB wall, ALLIANCE WALL side (open inside)",
     "rules": [
      "5.4",
      "Figure 5-6",
      "Figure 5-7"
-    ]
+    ],
+    "x": 158.6,
+    "y": 0,
+    "w": 2.65,
+    "h": 72,
+    "approx": true,
+    "group": "HUB"
+   },
+   {
+    "kind": "rect",
+    "label": "HUB wall, far side (open inside)",
+    "rules": [
+     "5.4",
+     "Figure 5-6",
+     "Figure 5-7"
+    ],
+    "x": 202.95,
+    "y": 0,
+    "w": 2.65,
+    "h": 72,
+    "approx": true,
+    "group": "HUB"
    },
    {
     "kind": "target",
     "label": "HUB opening, front edge 72 in",
     "x": 161.25,
-    "y": 72,
+    "y": 71,
     "w": 41.7,
     "h": 1,
     "rules": [
      "5.4",
      "Figure 5-7"
-    ]
+    ],
+    "open": "top",
+    "acrossIn": 41.7,
+    "use": "launch",
+    "group": "HUB"
    },
    {
     "kind": "line",
@@ -859,7 +880,8 @@
     "y2": 6.513,
     "rules": [
      "5.5"
-    ]
+    ],
+    "group": "BUMP"
    },
    {
     "kind": "line",
@@ -870,7 +892,8 @@
     "y2": 0,
     "rules": [
      "5.5"
-    ]
+    ],
+    "group": "BUMP"
    },
    {
     "kind": "rect",
@@ -881,7 +904,8 @@
     "h": 18,
     "rules": [
      "5.6"
-    ]
+    ],
+    "group": "TRENCH"
    },
    {
     "kind": "rect",
@@ -892,7 +916,8 @@
     "h": 1.125,
     "rules": [
      "5.7"
-    ]
+    ],
+    "group": "DEPOT"
    },
    {
     "kind": "circle",
@@ -902,7 +927,9 @@
     "r": 0.83,
     "rules": [
      "5.8"
-    ]
+    ],
+    "use": "climb",
+    "group": "TOWER"
    },
    {
     "kind": "circle",
@@ -912,7 +939,9 @@
     "r": 0.83,
     "rules": [
      "5.8"
-    ]
+    ],
+    "use": "climb",
+    "group": "TOWER"
    },
    {
     "kind": "circle",
@@ -922,7 +951,9 @@
     "r": 0.83,
     "rules": [
      "5.8"
-    ]
+    ],
+    "use": "climb",
+    "group": "TOWER"
    }
   ]
  },

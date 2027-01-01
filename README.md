@@ -2,8 +2,8 @@
 
 A small static site for FRC kickoff weekend, for kickoff.pearadox5414.org. It is public and has no login.
 
-- **Kickoff Hub** (`/`): game summary, rules worksheet, manual search, score calculator, robot planner,
-  past games and a rules quiz.
+- **Kickoff Hub** (`/`): game summary, rules worksheet, manual search, score calculator, shots and reach
+  (launch angles and elevator heights), robot planner, past games and a rules quiz.
 - **Krayon Sketcher** (`sketcher.html`): click and drag side view sketches of robot ideas, drawn to scale.
 
 Saved work stays in each visitor's browser. No accounts, no cookies, no analytics, no outside requests.
@@ -20,7 +20,8 @@ Saved work stays in each visitor's browser. No accounts, no cookies, no analytic
 | `research/` | Notes gathered before the season |
 | `scripts/check.sh` | Run before every push |
 
-Do not edit `site/packs/`, `site/sketcher.html`, `site/sketcher.js`, `site/sketcher.css` or `site/worksheet.json` by hand. Scripts write them.
+Do not edit `site/packs/`, `site/sketcher.html`, `site/sketcher.js`, `site/sketcher.css`, `site/model.js` or
+`site/worksheet.json` by hand. Scripts write them.
 
 ## Preview
 

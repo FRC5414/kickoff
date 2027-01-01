@@ -643,14 +643,58 @@
   "profile": [
    {
     "kind": "target",
-    "label": "SPEAKER opening",
+    "label": "SPEAKER opening (tilted 14 degrees: low edge at the top of the wall, high edge at the hood lip)",
     "rules": [
      "5.6.1"
     ],
     "x": 0,
     "y": 78,
     "w": 18,
-    "h": 4.875
+    "h": 4.875,
+    "approx": true,
+    "open": "side",
+    "acrossIn": 41.375,
+    "use": "launch",
+    "group": "SPEAKER",
+    "rim": {
+     "x1": 0,
+     "y1": 78,
+     "x2": 18,
+     "y2": 82.875
+    },
+    "rimLabels": [
+     "top of the ALLIANCE WALL",
+     "hood lip"
+    ]
+   },
+   {
+    "kind": "rect",
+    "label": "ALLIANCE WALL under the SPEAKER (top at the low edge of the opening)",
+    "rules": [
+     "5.6.1"
+    ],
+    "x": -1,
+    "y": 0,
+    "w": 1,
+    "h": 78,
+    "approx": true,
+    "group": "SPEAKER"
+   },
+   {
+    "kind": "target",
+    "label": "AMP pocket (really faces across the field, turned to face you)",
+    "rules": [
+     "5.3"
+    ],
+    "x": 45.6,
+    "y": 26,
+    "w": 3.9,
+    "h": 18,
+    "approx": true,
+    "open": "side",
+    "acrossIn": 24,
+    "use": "launch",
+    "group": "AMP"
    },
    {
     "kind": "line",
@@ -661,7 +705,8 @@
     "x1": 0,
     "y1": 37,
     "x2": 36.125,
-    "y2": 8.375
+    "y2": 8.375,
+    "group": "SPEAKER"
    },
    {
     "kind": "line",
@@ -672,7 +717,9 @@
     "x1": 121,
     "y1": 28.25,
     "x2": 151,
-    "y2": 28.25
+    "y2": 28.25,
+    "use": "climb",
+    "group": "STAGE"
    }
   ]
  },

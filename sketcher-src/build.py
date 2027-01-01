@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build site/sketcher.html, sketcher.js and sketcher.css from the sources in this folder.
+"""Build site/sketcher.html, sketcher.js, sketcher.css and model.js from the sources in this folder.
 
 Run: python3 -I sketcher-src/build.py
 Every link is relative and every page sits at the top of site/, so the site works at a domain root
@@ -26,6 +26,8 @@ files = {
     "sketcher.html": read("shell.html") + '<script src="sketcher.js"></script>\n</body></html>\n',
     "sketcher.js": "".join(strip(read(n + ".js")) + "\n" for n in ("model", "fields", "app")),
     "sketcher.css": read("style.css"),
+    # The tested math on its own, for the Hub's "Shots and reach" tab.
+    "model.js": strip(read("model.js")),
 }
 os.makedirs(out, exist_ok=True)
 for name, text in files.items():

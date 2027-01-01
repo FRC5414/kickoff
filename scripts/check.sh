@@ -11,7 +11,7 @@ done
 
 # A fingerprint of every served file that a script generates.
 snapshot() {
-  find site/packs site/sketcher.html site/sketcher.js site/sketcher.css site/worksheet.json -type f -print0 | sort -z | xargs -0 cksum
+  find site/packs site/sketcher.html site/sketcher.js site/sketcher.css site/model.js site/worksheet.json -type f -print0 | sort -z | xargs -0 cksum
 }
 
 echo "== site/ is in sync with packs/, kit/ and sketcher-src/"
@@ -33,5 +33,8 @@ fi
 
 echo "== sketcher math tests"
 node sketcher-src/test.js
+
+echo "== shots and reach math tests"
+node sketcher-src/mech.test.js
 
 echo "All checks passed."

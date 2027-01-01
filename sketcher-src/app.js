@@ -433,6 +433,31 @@ function boot() {
   const last = store.get('last'); let first = lib[last] || all()[0];
   if (!first) { first = EXAMPLES.shot(); first.sample = true; first.updated = 1; } else tab = 'check';
   load(first);
+  if (location.hash === '#hub') fromHub(first);
+}
+
+// ---------- a design built from the Hub's numbers ----------
+// Always a new design. The hand-off is removed at once, so a reload cannot build it twice.
+async function fromHub(first) {
+  let raw = null;
+  try { raw = localStorage.getItem(HANDOFF.KEY); localStorage.removeItem(HANDOFF.KEY); } catch { /* no storage */ }
+  history.replaceState(null, '', location.pathname + location.search);
+  if (!raw) { toast('There were no new numbers from the Hub, so here are your designs as you left them.', 5000); return; }
+  try {
+    const h = HANDOFF.check(JSON.parse(raw));
+    let pack = null;
+    if (HANDOFF.needsPack(h)) {
+      try { pack = await getJSON(`packs/${encodeURIComponent(h.packKey)}.json`); }
+      catch { throw new Error('The game file did not load. Check your connection and try again from the Hub.'); }
+    }
+    const { design, notes } = HANDOFF.build(h, pack);
+    // The example shown to a first time visitor is not theirs, so it is not kept.
+    if (first.sample) delete lib[first.id];
+    load(design); touch(); keep(); tab = 'check'; panel();
+    toast(['Built from your Hub numbers. Your other designs are still under Design.', ...notes].join(' '), 5000 + 3000 * notes.length);
+  } catch (e) {
+    toast(e instanceof SyntaxError ? 'The numbers from the Hub could not be read.' : e.message, 6000);
+  }
 }
 boot();
 window.krayon = { get design() { return D; }, get checks() { return CHK; }, get cam() { return cam; }, handles, get sel() { return sel; } };

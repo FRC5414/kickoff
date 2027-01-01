@@ -169,4 +169,49 @@ ok(MM.tilted({ ...C, length: 10 }).best === null && MM.flatArm({ ...C, h: 300 })
   ok(MM.steadyRanges(c, 45, 20, { speed: 20, angle: 1 }, 360).length === 0, 'nowhere');
   const o = { mode: 'speed', angle: 45, dmax: 360, y0: 10, y1: 80, cols: 36, rows: 35 }, g = MM.wobbleGrid(c, o, w), plain = MM.grid(c, o);
   ok(g.some(v => v === 2) && g.some(v => v === 1) && plain.every((v, i) => !!v === !!g[i]), 'two shades over the same cells'); }
+// ---------- hand-off to the Sketcher ----------
+const HANDOFF = require('./handoff.js');
+const tipOf = (d, side) => { const ps = d.poses.find(p => p.id === 'sc'), p = KM.toField(ps, KM.fk(d, ps).ends.end), edge = KM.frameOf(d).L / 2 + KM.frameOf(d).bumper; return { y: p.y, past: side * (p.x - (ps.x + side * edge)) }; };
+const goalText = d => KM.poseChecks(d, d.poses.find(p => p.id === 'sc')).filter(c => c.key === 'reach' || c.key === 'shot').map(c => c.level + ' ' + c.text).join(' ');
+{ // 2025 L4 way 1 from a 42 in start: straight 2 section elevator, flat arm.
+  const p = pack(2025), F = KM.fromPack(p), t = F.shapes.find(s => s.label === 'L4 branch top'), h = MM.heightOf(t), cx = MM.centreX(t);
+  const o = { h, stand: t.standoffIn, start: 42, bottom: 2, overlap: 4, tip: 6, back: 6, length: 30, bumper: 3.25 }, a = MM.flatArm(o);
+  const dir = MM.robotSide(F.shapes.filter(s => s.group === t.group && KM.isSolid(s)), cx, o.stand, 30, 3.25, F.length);
+  ok(dir === 1 && Math.abs(cx - o.stand - 144) < 0.1, 'REEF: robot on the left, bumper at the base');
+  const inputs = { h, stand: o.stand, start: 42, max: null, ext: 18, frame: a.frame, bottom: 2, overlap: 4, tip: 6, tilt: 0, arm: a.arm, armAngle: 0, back: 6, n: a.n, length: 30, dir };
+  const { design } = HANDOFF.build({ v: 1, kind: 'reach', packKey: '2025', year: 2025, game: p.game, target: { label: t.label }, inputs }, p);
+  const got = tipOf(design, dir), e = { bottom: 2, tip: 6, tilt: 0, arm: a.arm, armAngle: 0, setBack: 6 }, s = MM.travelFor(e, h);
+  near(got.y, MM.tipHeight(e, s), 0.1, 'L4 tip height'); near(got.past, MM.reachAt(e, s), 0.1, 'L4 reach');
+  ok(/^ok .*lands in L4 branch top/.test(goalText(design)) && design.name === 'From the Hub: L4 branch top', 'Sketcher agrees: ' + goalText(design));
+  const stow = design.poses.find(q => q.start); ok(!KM.poseChecks(design, stow).some(c => c.level === 'bad' && ['ext', 'height'].includes(c.key)), 'stowed inside the box');
+  // The same target, way 2: tilted, no arm. The tip box stands in for the arm.
+  const b = MM.tilted(o).best, e2 = { bottom: 2, tip: 6, tilt: b.tilt, arm: 0, armAngle: 0, setBack: b.back };
+  const two = HANDOFF.build({ v: 1, kind: 'reach', packKey: '2025', year: 2025, target: { label: t.label }, inputs: { ...inputs, frame: b.frame, tilt: b.tilt, arm: 0, back: b.back, n: b.sections } }, p).design;
+  const s2 = MM.travelFor(e2, h); near(tipOf(two, 1).y, MM.tipHeight(e2, s2), 0.1, 'way 2 tip height'); near(tipOf(two, 1).past, MM.reachAt(e2, s2), 0.1, 'way 2 reach');
+}
+{ // 2023: the robot stands right of the GRID, and a shelf line gets a target box of its own.
+  const p = pack(2023), F = KM.fromPack(p);
+  for (const name of ['top cone node', 'top cube shelf']) {
+    const t = F.shapes.find(s => s.label === name), h = MM.heightOf(t), cx = MM.centreX(t), stand = t.standoffIn;
+    const dir = MM.robotSide(F.shapes.filter(s => s.group === t.group && KM.isSolid(s)), cx, stand, 30, 3.25, F.length);
+    ok(dir === -1, name + ': robot on the right');
+    const a = MM.flatArm({ h, stand, start: 54, bottom: 2, overlap: 4, tip: 6, back: 6, length: 30, bumper: 3.25 });
+    const { design } = HANDOFF.build({ v: 1, kind: 'reach', packKey: '2023', target: { label: name }, inputs: { h, stand, start: 54, max: 78, ext: 48, frame: 52, bottom: 2, overlap: 4, tip: 6, tilt: 0, arm: a.arm, armAngle: 0, back: 6, n: a.n || 1, length: 30, dir } }, p);
+    ok(/^ok /.test(goalText(design)), name + ' in the Sketcher: ' + goalText(design));
+  }
+}
+{ // 2026 HUB, best shot from 10 ft.
+  const p = pack(2026), F = KM.fromPack(p), t = MM.launchTargets(F.shapes)[0], piece = MM.pieces(p)[0], dir = MM.defaultDir(t);
+  const cfg = MM.shotCfg(F.shapes, t, piece, 24, dir, true), best = MM.best(cfg, 120), angle = Math.round(best.angle * 2) / 2, speed = Math.round(best.speed * 10) / 10;
+  const hub = MM.shoot(cfg, angle, speed, 120).result; ok(hub.hit, 'Hub scores');
+  const h = { v: 1, kind: 'shot', packKey: '2026', target: { label: t.label }, piece, inputs: { rel: 24, angle, speed, dist: 120, dir, drag: true, length: 27.5, skip: MM.solidsFor(F.shapes, t).skipped.map(s => s.label) } };
+  const { design } = HANDOFF.build(h, p), ps = design.poses.find(q => q.id === 'sc'), got = KM.shoot(design, ps, 'sh', design.field.shapes.find(s => s.id === ps.target));
+  ok(got.result.hit, 'Sketcher scores: ' + goalText(design)); near(got.result.entry, hub.entry, 0.5, 'same entry angle');
+}
+{ // A pass keeps its ceiling and wall, and bad hand-offs are refused.
+  const z = MM.customTarget('pass', { length: 120 }), h = { v: 1, kind: 'shot', target: { label: 'the zone', shape: z }, piece: { d: 6, weight: 0.5 }, inputs: { rel: 24, angle: 45, speed: 28, dist: 180, dir: 1, drag: false, length: 28, pass: { ceil: 150, wall: 60, at: 90 } } };
+  const d = HANDOFF.build(h).design; ok(d.field.shapes.length === 3 && d.air.cd === 0, 'pass field');
+  const no = bad => { try { HANDOFF.build(bad); return null; } catch (e) { return e; } };
+  ok(no(null) && no({ v: 1 }) && no({ ...h, inputs: {} }) && no({ ...h, v: 2 }).newer === true, 'bad hand-offs refused');
+}
 console.log(n + ' shots and reach checks passed');

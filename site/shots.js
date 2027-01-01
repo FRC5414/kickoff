@@ -116,7 +116,7 @@ function launchHtml() {
   return `<h2 class="sh-head" id="sh-launch">Launching</h2><p class="muted small">For pieces that are shot or thrown.</p>
     ${questions(["From where on the field can one fixed shot score?", "What is the hard part: speed, angle or left and right aim?", "Does a higher release point make it easier?"])}
     <div class="grid2"><div>${panel("Your shot", h)}${accuracyPanel}</div><div>${mapPanel}${panel("Best shot from here", `<div id="sh-best"><p class="muted">Working...</p></div>`)}${cmpPanel}<div id="sh-cmp" hidden></div>${panel("Wheel speed helper", wheel)}</div></div>
-    <p class="small muted">${NOTE} <a href="sketcher.html">Draw this robot in the Sketcher</a></p>${leftOut}`;
+    ${handButton("shot")}<p class="small muted">${NOTE}</p>${leftOut}`;
 }
 const questions = list => `<section class="panel sh-ask"><h3>Questions to answer</h3><ul>${list.map(x => `<li>${x}</li>`).join("")}</ul></section>`;
 
@@ -462,11 +462,14 @@ function reachHtml() {
     ${questions(["What is the fewest moving sections that gets to the top target?", "Is the reach inside the extension limit?", "Tilt the elevator or add an arm?"])}
     ${panel("Your elevator", inputs)}
     ${ownPanel()}
-    <section class="panel" id="sh-takes"><h2>What it takes to reach</h2>${c.listed.length ? `<div class="sh-inputs">${sel("shr", "goal", "Target", pick, c.goal ? c.goal.label : "", "wide")}</div><div id="sh-ways"></div>` : "<p>Add your own target above to see what it takes.</p>"}</section>
+    <section class="panel" id="sh-takes"><h2>What it takes to reach</h2>${c.listed.length ? `<div class="sh-inputs">${sel("shr", "goal", "Target", pick, c.goal ? c.goal.label : "", "wide")}</div>` : "<p>Add your own target above to see what it takes.</p>"}
+      <canvas id="sh-rside" role="img" aria-label="Side view of the robot and elevator. The sentence under it says whether the tip gets to the target."></canvas>
+      <p class="small muted">Dashed box: the starting box. Dotted outline and ring: the elevator all the way down. The arm is left off there, since it can fold.</p><p id="sh-rs" class="sh-result" aria-live="polite"></p>
+      ${c.listed.length ? `<div id="sh-ways"></div>` : ""}</section>
     ${panel("How high can each elevator get", `<div id="sh-table"></div>`)}
     <div class="grid2"><div>${panel("Height drawing", `<canvas id="sh-heights" role="img" aria-label="Heights of each elevator against the targets. The table above has the same numbers."></canvas>${c.tagged ? `<p class="small">Label colours: ${USES.filter(([u]) => c.shapes.some(s => s.use === u)).map(([u, name]) => `<span class="sh-use-${u}">${name}</span>`).join(", ")}.</p>` : ""}`)}</div>
     <div>${panel("Targets", `<div id="sh-targets"></div>`)}${motor}</div></div>
-    <p class="small muted">${NOTE} <a href="sketcher.html">Draw this robot in the Sketcher</a></p>${leftOut}`;
+    ${handButton("reach")}<p class="small muted">${NOTE}</p>${leftOut}`;
 }
 function heightTable() {
   const c = rc, e = c.e;
@@ -553,6 +556,7 @@ function updateVerdicts() {
   const c = rc;
   document.querySelectorAll("[data-shv]").forEach(el => { el.innerHTML = verdict(c.listed[Number(el.dataset.shv)]); });
   updateWays();
+  drawReach();
   const box = q("#sh-warn"); if (!box) return;
   const e = c.e, full = MM.travel(c.H, c.n, e.overlap), tip = c.tipAt(c.n), out = MM.reachAt(e, full) + c.bumper, low = MM.tipHeight(e, 0), warn = [];
   const more = Math.max(0, ...c.listed.filter(s => s.use !== "climb").map(s => standOf(s) - MM.reachAt(e, 0)));
@@ -617,6 +621,135 @@ function updateReach(keepTargets) {
   updateFast();
 }
 
+// ---------- reaching: side view ----------
+// Where the drawing puts things, in inches along the field. The robot's front bumper face is `stand` short of the target.
+function reachScene() {
+  const c = rc, t = c.goal, own = !t || t.own, cx = own ? 0 : MM.centreX(t);
+  const solids = own || !t.group ? [] : F.shapes.filter(s => s.group === t.group && s !== t && KM.isSolid(s));
+  const stand = t ? standOf(t) : 0;
+  const dir = own ? 1 : MM.robotSide(solids, cx, stand, c.length, c.bumper, F.length);
+  return { t, own, cx, solids, stand, dir, face: cx - dir * stand };
+}
+function drawReach() {
+  const cv = q("#sh-rside"); if (!cv || !cv.clientWidth) return;
+  const c = rc, e = c.e, { t, own, cx, solids, stand, dir, face } = reachScene();
+  const h = t ? MM.heightOf(t) : null, full = MM.travel(c.H, c.n, e.overlap), travel = t ? KM.clamp(MM.travelFor(e, h), 0, full) : full;
+  const tilt = e.tilt * Math.PI / 180, aim = e.armAngle * Math.PI / 180, carriage = KM.CARRIAGE;
+  // A point on the elevator `along` inches up its axis, and the tip for a given carriage travel.
+  const on = along => ({ x: face + dir * (-e.setBack + Math.sin(tilt) * along), y: e.bottom + Math.cos(tilt) * along });
+  const pivot = s => on(s + carriage + e.tip);
+  const tipOf = s => { const p = pivot(s); return { x: p.x + dir * e.arm * Math.cos(aim), y: p.y + e.arm * Math.sin(aim) }; };
+  const tip = tipOf(travel), rear = face - dir * (c.length + 2 * c.bumper);
+  const limitX = c.ext === null ? null : face + dir * (c.ext - c.bumper);
+  const others = c.shapes.filter(s => s !== t && s.use === "place" && (s.own ? own : !own && s.group === t.group))
+    .map(s => ({ s, x: s.own ? face + dir * standOf(s) : MM.centreX(s), y: MM.heightOf(s) }));
+  const xs = [rear, face, tip.x, on(c.H).x, on(travel + c.H).x, tipOf(0).x, t ? face + dir * stand : face, limitX ?? face];
+  const x0 = Math.min(...xs) - 9, x1 = Math.max(...xs) + 9;
+  const y1 = Math.max(c.start, c.max || 0, h || 0, tip.y, on(travel + c.H).y, ...others.map(o => o.y)) + 9;
+  const scale = Math.min(cv.clientWidth / (x1 - x0), 380 / y1), { g, w, h: ch } = setup(cv, Math.ceil(y1 * scale) + 18);
+  const ox = (w - (x1 - x0) * scale) / 2, X = x => ox + (x - x0) * scale, Y = y => ch - 16 - y * scale;
+  const line = (a, b, tone, width, dash = []) => { g.strokeStyle = colour(tone); g.lineWidth = width; g.setLineDash(dash); g.beginPath(); g.moveTo(X(a.x), Y(a.y)); g.lineTo(X(b.x), Y(b.y)); g.stroke(); g.setLineDash([]); };
+  const box = (a, b) => [Math.min(X(a.x), X(b.x)), Math.min(Y(a.y), Y(b.y)), Math.abs(X(b.x) - X(a.x)), Math.abs(Y(b.y) - Y(a.y))];
+  const used = [];
+  // Text with a halo, kept inside the canvas, and dropped if it would sit on another label.
+  const text = (str, x, y, tone, align = "left", must = true) => {
+    const wd = g.measureText(str).width, lx = KM.clamp(align === "right" ? x - wd : align === "center" ? x - wd / 2 : x, 2, Math.max(2, w - wd - 2));
+    let ly = KM.clamp(y, 10, ch - 3);
+    const hit = v => used.some(u => lx < u[0] + u[2] && lx + wd > u[0] && Math.abs(v - u[1]) < 13);
+    if (hit(ly)) { if (!must) return; for (const d of [14, -14, 28, -28, 42]) if (!hit(ly + d) && ly + d > 9 && ly + d < ch - 2) { ly += d; break; } }
+    used.push([lx, ly, wd]);
+    g.textAlign = "left"; g.lineJoin = "round"; g.strokeStyle = colour("--panel"); g.lineWidth = 3; g.strokeText(str, lx, ly); g.fillStyle = colour(tone); g.fillText(str, lx, ly);
+  };
+  line({ x: x0 - 500, y: 0 }, { x: x1 + 500, y: 0 }, "--muted", 2);
+  g.lineWidth = 1; g.fillStyle = colour("--soft"); g.strokeStyle = colour("--muted");
+  for (const s of solids) { const p = KM.shapePoly(s); g.beginPath(); p.forEach((v, i) => g[i ? "lineTo" : "moveTo"](X(v.x), Y(v.y))); if (p.length > 2) g.closePath(); g.fill(); g.stroke(); }
+  // Starting box, over the frame.
+  const front = face - dir * c.bumper, back = rear + dir * c.bumper;
+  g.setLineDash([4, 4]); g.strokeStyle = colour("--muted"); g.strokeRect(...box({ x: back, y: 0 }, { x: front, y: c.start })); g.setLineDash([]);
+  // Frame and bumpers.
+  g.fillStyle = colour("--soft"); g.strokeStyle = colour("--ink"); g.lineWidth = 1.5;
+  const frameBox = box({ x: back, y: 1.5 }, { x: front, y: 7.5 }); g.fillRect(...frameBox); g.strokeRect(...frameBox);
+  const lo = F.limits.bumpLo ?? 2.5;
+  g.fillStyle = colour("--brand");
+  for (const [a, b] of [[front, face], [rear, back]]) g.fillRect(...box({ x: a, y: lo }, { x: b, y: lo + 3.25 }));
+  // Fixed frame, then each moving section a little thinner, then the carriage.
+  const wide = i => Math.max(2.5, (3.6 - i * 0.6) * scale);
+  g.lineCap = "butt";
+  for (let i = 0; i <= c.n - 1; i++) { const off = c.n > 1 ? travel * i / c.n : 0; line(on(off), on(off + c.H), i % 2 ? "--accent" : "--brand", wide(i)); }
+  line(on(travel), on(travel + carriage), "--ink", wide(0) + 2);
+  line(on(travel + carriage), pivot(travel), "--ink", 2);
+  const p = pivot(travel);
+  if (e.arm > 0) { g.lineCap = "round"; line(p, tip, "--ink", Math.max(3, 1.6 * scale)); g.fillStyle = colour("--ink"); g.beginPath(); g.arc(X(p.x), Y(p.y), 3.5, 0, 7); g.fill(); }
+  // Outline of the elevator all the way down: how tall and how far forward it is at the start.
+  const topDown = Math.max(c.H, carriage + e.tip), half = wide(0) / 2 + 3, nx = dir * Math.cos(tilt), ny = -Math.sin(tilt);
+  const corners = [[0, -1], [topDown, -1], [topDown, 1], [0, 1]].map(([along, k]) => { const v = on(along); return [X(v.x) + k * half * nx, Y(v.y) - k * half * ny]; });
+  g.strokeStyle = colour("--ink"); g.lineWidth = 1; g.globalAlpha = 0.7; g.setLineDash([2, 3]); g.beginPath(); corners.forEach(([x, y], i) => g[i ? "lineTo" : "moveTo"](x, y)); g.closePath(); g.stroke(); g.setLineDash([]);
+  const gp = pivot(0); g.beginPath(); g.arc(X(gp.x), Y(gp.y), 4, 0, 7); g.stroke(); g.globalAlpha = 1;
+  // Limits.
+  if (c.max !== null) { line({ x: x0 - 500, y: c.max }, { x: x1 + 500, y: c.max }, "--bad", 1.5, [7, 5]); text(`height limit ${f1(c.max)}`, dir > 0 ? 2 : w - 2, Y(c.max) - 4, "--bad", dir > 0 ? "left" : "right"); }
+  if (limitX !== null) { line({ x: limitX, y: 0 }, { x: limitX, y: y1 }, "--bad", 1.5, [3, 4]); text(`extension limit ${f1(c.ext)}`, X(limitX) + (dir > 0 ? 3 : -3), 11, "--bad", dir > 0 ? "left" : "right"); }
+  text(`start box ${f1(c.start)}`, X(rear) + dir * 2, Y(c.start) - 4, "--muted", dir > 0 ? "left" : "right");
+  // Targets.
+  g.globalAlpha = 0.55;
+  for (const o of others) { g.strokeStyle = colour("--muted"); g.lineWidth = 1.5; g.beginPath(); g.arc(X(o.x), Y(o.y), 4, 0, 7); g.stroke(); }
+  g.globalAlpha = 1;
+  const gap = t ? Math.hypot(tip.x - cx, tip.y - h) : 0, onIt = !t || gap <= 1;
+  if (t) {
+    const m = { x: X(cx), y: Y(h) };
+    if (!onIt) line(tip, { x: cx, y: h }, "--warn", 2, [5, 3]);
+    g.strokeStyle = colour("--ink"); g.lineWidth = 2; g.beginPath(); g.arc(m.x, m.y, 7, 0, 7); g.moveTo(m.x - 11, m.y); g.lineTo(m.x + 11, m.y); g.moveTo(m.x, m.y - 11); g.lineTo(m.x, m.y + 11); g.stroke();
+  }
+  g.fillStyle = colour(t ? (onIt ? "--good" : "--warn") : "--accent"); g.beginPath(); g.arc(X(tip.x), Y(tip.y), 5, 0, 7); g.fill();
+  if (t) {
+    let name = title(t); if (name.length > 24) name = name.slice(0, 23).trimEnd() + ".";
+    text(`${name}, ${f1(h)} in`, X(cx) + dir * 10, Y(h) - 16, "--ink", dir > 0 ? "left" : "right");
+    if (!onIt) text(`${f1(gap)} in gap`, X((tip.x + cx) / 2), Y((tip.y + h) / 2) + 16, "--warn", "center");
+  }
+  for (const o of others) text(title(o.s), X(o.x) + dir * 7, Y(o.y) - 6, "--muted", dir > 0 ? "left" : "right", false);
+  reachSentence(t, h, travel, full, tip, stand, dir, face);
+}
+function reachSentence(t, h, travel, full, tip, stand, dir, face) {
+  const c = rc, el = q("#sh-rs"), past = dir * (tip.x - face);
+  const say = (tone, str) => { el.className = "sh-result b-" + tone; el.textContent = str; };
+  if (!t) return say("plain", `No target picked. All the way up, the tip is ${f1(tip.y)} in high and ${past < 0 ? `${f1(-past)} in behind` : `${f1(past)} in past`} the outside of your bumper.`);
+  const bad = [], over = c.ext === null ? 0 : stand + c.bumper - c.ext;
+  if (c.max !== null && h > c.max + 0.05) bad.push(`above the height limit by ${f1(h - c.max)} in`);
+  if (h - tip.y > 0.05 && travel >= full - 0.001) bad.push(`short in height by ${f1(h - tip.y)} in`);
+  if (tip.y - h > 0.05 && travel <= 0.001) bad.push(`the tip cannot get that low, by ${f1(tip.y - h)} in`);
+  // Reach is judged with the carriage as near the right height as it gets.
+  if (stand - past > 0.05) bad.push(`needs ${f1(stand - past)} in more reach`);
+  if (over > 0.05) bad.push(`over the extension limit by ${f1(over)} in`);
+  if (bad.length) { const s = bad.join("; "); return say("bad", `Not yet: ${s}.`); }
+  if (past - stand > 1) return say("warn", `Reaches it from farther back: this close, the tip goes ${f1(past - stand)} in past it.`);
+  say("good", "Reaches it.");
+}
+
+// ---------- the hand-off to the Sketcher ----------
+function handOff(kind) {
+  cur = launchSetup(); rc = reachSetup();
+  const hosted = INDEX.some(i => i.key === KEY && !i.pending) && F.shapes.length > 0;
+  let target, inputs, piece;
+  if (kind === "reach") {
+    const t = rc.goal;
+    if (!t) { toast("Pick a target under What it takes to reach first."); return; }
+    const e = rc.e, at = reachScene();
+    target = { label: t.label, ...(t.own || !hosted ? { shape: {} } : {}) };
+    inputs = { h: MM.heightOf(t), stand: at.stand, start: rc.start, max: rc.max, ext: rc.ext, frame: rc.H, bottom: e.bottom, overlap: e.overlap, tip: e.tip, tilt: e.tilt, arm: e.arm, armAngle: e.armAngle, back: e.setBack, n: rc.n, length: rc.length, dir: at.dir };
+    const first = cur.bits[0];
+    piece = first ? { name: first.name, d: first.d, weight: first.weight } : { name: "Ball", d: 6, weight: 0.5 };
+  } else {
+    const c = cur, s = shotNow(c);
+    target = { label: c.t.label, ...(c.custom || !hosted ? { shape: c.t } : {}) };
+    inputs = { rel: c.cfg.y0, angle: s.angle, speed: s.speed, dist: s.dist, dir: c.dir, drag: c.drag, length: rc.length, skip: c.skipped.map(x => x.label), pass: c.cfg.pass || null };
+    piece = { name: c.piece.name, d: c.piece.d, weight: c.piece.weight, flat: !!c.piece.flat };
+  }
+  const h = { v: 1, kind, packKey: KEY, year: PACK.year, game: PACK.game, target, piece, inputs };
+  try { localStorage.setItem("kickoff.handoff", JSON.stringify(h)); }
+  catch (e) { toast("This browser is not keeping data, so the numbers cannot be passed to the Sketcher."); return; }
+  location.href = "sketcher.html#hub";
+}
+const handButton = kind => `<p><button type="button" class="btn" data-shhand="${kind}">Draw this robot in the Sketcher</button></p>`;
+
 // ---------- the tab ----------
 function view() {
   F = field();
@@ -634,7 +767,7 @@ function view() {
   later("map", 30, drawMap);
   later("best", 60, refresh);
 }
-const redraw = () => { if (cur && q("#sh-side")) { updateShot(); drawMap(); drawHeights(); } };
+const redraw = () => { if (cur && q("#sh-side")) { updateShot(); drawMap(); drawHeights(); drawReach(); } };
 
 function change(e) {
   const el = e.target, d = el.dataset;
@@ -668,8 +801,9 @@ document.addEventListener("input", e => { if (e.target.tagName === "INPUT" && e.
 document.addEventListener("change", e => { if (e.target.tagName === "SELECT" || e.target.type === "checkbox") change(e); });
 document.addEventListener("click", e => {
   if (e.target.id === "sh-map") return tapMap(e);
-  const el = e.target.closest("[data-shuse], [data-shgo], [data-shway], [data-shadd], [data-shdel]");
+  const el = e.target.closest("[data-shuse], [data-shgo], [data-shway], [data-shadd], [data-shdel], [data-shhand]");
   if (!el) return;
+  if (el.dataset.shhand) return handOff(el.dataset.shhand);
   if (el.hasAttribute("data-shadd")) return addOwn();
   if (el.dataset.shdel !== undefined) { R().own = ownList().filter((_, i) => i !== Number(el.dataset.shdel)); save(); return keepScroll(view); }
   if (el.dataset.shway) return useWay(Number(el.dataset.shway));

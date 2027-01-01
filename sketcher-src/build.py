@@ -24,7 +24,7 @@ def strip(source):
 # Scripts and styles are separate files so the security policy needs no inline code.
 files = {
     "sketcher.html": read("shell.html") + '<script src="sketcher.js"></script>\n</body></html>\n',
-    "sketcher.js": "".join(strip(read(n + ".js")) + "\n" for n in ("model", "fields", "app")),
+    "sketcher.js": "".join(strip(read(n + ".js")) + "\n" for n in ("model", "fields", "handoff", "app")),
     "sketcher.css": read("style.css"),
     # The tested math on its own, for the Hub's "Shots and reach" tab.
     "model.js": strip(read("model.js")),

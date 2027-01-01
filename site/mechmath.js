@@ -121,6 +121,20 @@ function reachTargets(shapes) {
   if (!list.length) list = shapes.filter(s => s.use !== 'launch' && (s.kind === 'target' || s.kind === 'circle' || (s.kind === 'line' && !/wall|starting line|ramp|tape|zone/i.test(s.label) && heightOf(s) >= 6)));
   return list.sort((a, b) => heightOf(a) - heightOf(b));
 }
+// Where a shape sits along the field.
+const centreX = s => s.kind === 'circle' ? s.x : s.kind === 'line' ? (s.x1 + s.x2) / 2 : s.x + s.w / 2;
+// Which side of a placing target the robot stands on: 1 = left of it, facing right. The front bumper's
+// outside face is `stand` short of the target. A side is ruled out when the robot would be inside one of the
+// target group's solid shapes or past an end of the field. If that does not decide it, the left.
+function robotSide(solids, cx, stand, length, bumper, fieldLength) {
+  const blocked = dir => {
+    const face = cx - dir * stand, back = face - dir * (length + 2 * bumper), x0 = Math.min(face, back), x1 = Math.max(face, back);
+    if (fieldLength && (x0 < -0.5 || x1 > fieldLength + 0.5)) return true;
+    const body = [{ x: x0, y: 1.75 }, { x: x1, y: 1.75 }, { x: x1, y: 5.75 }, { x: x0, y: 5.75 }];
+    return solids.some(s => K.overlap(body, K.shapePoly(s)) > 0.1);
+  };
+  return blocked(1) && !blocked(-1) ? -1 : 1;
+}
 // Solid shapes a thrown piece can hit. The side view has no width, so only shapes in the same group as the
 // target (the same field element) count. The others are returned so the page can name them. A shape of the
 // same group drawn inside the opening is really beside or behind it, so it is left out too.
@@ -379,6 +393,6 @@ function lift(o) {
   };
 }
 
-return { sizeIn, pieces, launchTargets, reachTargets, heightOf, solidsFor, defaultDir, shotCfg, customTarget, passJudge, rimJudge, edgeName, halfDepth, isPass, flatArm, tiltAt, tilted, isSide, shiftFor, path, shoot, hits, windows, aim, search, best, grid, steady, steadyRanges, wobbleGrid, wheelSpeed, travel, tipHeight, reachAt, travelFor, MOTORS, lift };
+return { centreX, robotSide, sizeIn, pieces, launchTargets, reachTargets, heightOf, solidsFor, defaultDir, shotCfg, customTarget, passJudge, rimJudge, edgeName, halfDepth, isPass, flatArm, tiltAt, tilted, isSide, shiftFor, path, shoot, hits, windows, aim, search, best, grid, steady, steadyRanges, wobbleGrid, wheelSpeed, travel, tipHeight, reachAt, travelFor, MOTORS, lift };
 })();
 if (typeof module !== 'undefined') module.exports = MM;
